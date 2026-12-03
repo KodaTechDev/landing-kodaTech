@@ -1,5 +1,7 @@
 {
     "rewrites": [
+        { "source": "/api/preview/(.*)", "destination": "/api/preview?path=$1" },
+        { "source": "/preview", "destination": "/preview/index.html" },
         { "source": "/api/(.*)", "destination": "/api/$1" }
     ]
 }
