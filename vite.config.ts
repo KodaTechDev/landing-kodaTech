@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { pathToFileURL } from "url";
@@ -13,6 +13,8 @@ function previewKodaApi(): Plugin {
     name: "preview-koda-api",
     apply: "serve",
     async configureServer(server) {
+      // La API lee DATABASE_URL de .env.local (en Vercel es una variable de entorno del proyecto).
+      process.env.DATABASE_URL ||= loadEnv("development", __dirname, "").DATABASE_URL;
       const url = pathToFileURL(path.resolve(__dirname, "api/_preview/app.js")).href;
       const { createPreviewApp } = await import(/* @vite-ignore */ url);
       const app = createPreviewApp();
