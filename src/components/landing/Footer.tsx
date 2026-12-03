@@ -10,6 +10,13 @@ const Footer = () => {
         </a>
         <p className="text-base text-slate-700 text-center sm:text-left max-w-md">
           &copy; {new Date().getFullYear()} KodaTech. Todos los derechos reservados.
+          {/* Acceso discreto a Preview Koda: la página de prueba vive aparte, en /preview/ */}
+          <a
+            href="/preview/"
+            className="ml-2 inline-block whitespace-nowrap text-xs text-slate-400 hover:text-slate-700 transition-colors"
+          >
+            Prueba tu negocio
+          </a>
         </p>
         <a
           href="mailto:contacto@kodatech.dev"
