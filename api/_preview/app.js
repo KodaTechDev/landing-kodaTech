@@ -1,25 +1,32 @@
 // API de Preview Koda. La usan la función de Vercel (api/preview.js) y el servidor de desarrollo de Vite.
 import express from 'express';
-import { migrate, getDb } from './db.js';
 import { basicAuth } from './auth.js';
 import { seedDemo } from './seed.js';
 import * as svc from './services.js';
 import { officialRate, withRate } from './rate.js';
 
 let app;
+let ready;
+
+/** Una vez por instancia: migraciones pendientes y empresas de demo que falten. Si falla, se reintenta en la próxima petición. */
+function prepare() {
+  ready ||= seedDemo({ log: () => {} }).catch((err) => { ready = undefined; throw err; });
+  return ready;
+}
 
 export function createPreviewApp() {
   if (app) return app;
 
-  migrate({ log: () => {} });
-  // Base nueva (o /tmp recién creado en Vercel): deja listas las empresas de demo.
-  if (!getDb().prepare('SELECT COUNT(*) FROM companies').pluck().get()) seedDemo({ log: () => {} });
   officialRate(); // trae la tasa del día al arrancar
 
   app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
   app.use('/api/preview', basicAuth());
+  app.use('/api/preview', (_req, res, next) => prepare().then(() => next(), (err) => {
+    console.error(err);
+    res.status(503).json({ error: 'No pudimos conectar con la base de datos. Intenta de nuevo en un momento.' });
+  }));
   app.use(express.json());
 
   // Envuelve cada handler: responde JSON y traduce los errores a mensajes legibles.
@@ -37,17 +44,17 @@ export function createPreviewApp() {
   const api = express.Router();
   const cid = (req) => Number(req.params.id);
 
-  api.get('/health', h(() => ({ ok: true })));
+  api.get('/health', h(() => ({ ok: true, db: 'postgres' })));
   api.get('/catalog', h(() => svc.catalog()));
   api.get('/rate', h(async () => (await officialRate()) || { rate: null }));
 
   api.get('/companies', h(() => svc.listCompanies()));
   api.post('/companies', h(async (req) => {
     const r = await officialRate();
-    return withRate(svc.createCompany({ exchange_rate: r?.rate ?? 245.5, ...req.body }));
+    return withRate(await svc.createCompany({ exchange_rate: r?.rate ?? 245.5, ...req.body }));
   }));
-  api.get('/companies/:id', h((req) => withRate(svc.getCompany(cid(req)))));
-  api.patch('/companies/:id', h((req) => withRate(svc.updateCompany(cid(req), req.body))));
+  api.get('/companies/:id', h(async (req) => withRate(await svc.getCompany(cid(req)))));
+  api.patch('/companies/:id', h(async (req) => withRate(await svc.updateCompany(cid(req), req.body))));
   api.delete('/companies/:id', h((req) => svc.deleteCompany(cid(req))));
 
   api.post('/companies/:id/progress/reset', h((req) => svc.resetProgress(cid(req))));

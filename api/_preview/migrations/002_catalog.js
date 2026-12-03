@@ -1,4 +1,4 @@
-// Migración 002_catalog. El SQL vive aquí para que viaje dentro de la función de Vercel.
+// Migración 002_catalog. SQL de Postgres; vive aquí para que viaje dentro de la función de Vercel.
 export default `
 -- Catálogo comercial, tomado del "Mapa de coincidencias de ventas".
 

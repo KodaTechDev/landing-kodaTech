@@ -1,6 +1,6 @@
 // Tasa oficial del BCV (bolívares por dólar) desde ve.dolarapi.com, con caché.
 // Si la API no responde se usa la última tasa guardada en cada empresa.
-import { getDb } from './db.js';
+import { all } from './db.js';
 
 const URL = process.env.PREVIEW_RATE_API_URL || 'https://ve.dolarapi.com/v1/dolares/oficial';
 const TTL = 30 * 60 * 1000;
@@ -15,7 +15,7 @@ export async function officialRate() {
     if (res.ok && rate > 0) {
       cache = { rate: Math.round(rate * 100) / 100, updated_at: data.fechaActualizacion || null, fetched_at: Date.now() };
       // Guarda la tasa en las empresas en modo automático: así las ventas y el respaldo usan la del día.
-      getDb().prepare("UPDATE companies SET exchange_rate = ? WHERE exchange_mode = 'auto'").run(cache.rate);
+      await all("UPDATE companies SET exchange_rate = ? WHERE exchange_mode = 'auto'", [cache.rate]);
     }
   } catch {
     // Sin conexión: se queda la última tasa conocida.
