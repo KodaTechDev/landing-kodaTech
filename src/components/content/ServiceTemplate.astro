@@ -1,0 +1,104 @@
+---
+/**
+ * Plantilla de páginas de servicio, industria y herramienta:
+ * migas de pan, H1, contenido, subpáginas (si las hay), FAQ, CTA y artículos relacionados del blog.
+ * Schema: Service con provider = KodaTech (servicio e industria) + BreadcrumbList + FAQPage.
+ */
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import PageLayout from "@/layouts/PageLayout.astro";
+import PageHeader from "@/components/content/PageHeader.astro";
+import Prose from "@/components/content/Prose.astro";
+import FaqSection from "@/components/content/FaqSection.astro";
+import CtaBlock from "@/components/content/CtaBlock.astro";
+import RelatedPosts from "@/components/content/RelatedPosts.astro";
+import { getPosts, relatedPosts, seoTitle } from "@/lib/content";
+import { renderEntry } from "@/lib/render";
+import { socialImage } from "@/lib/images";
+import type { Crumb } from "@/lib/seo/schema";
+
+type Entry = CollectionEntry<"servicios" | "industrias" | "herramientas">;
+
+interface Props {
+  entry: Entry;
+  kind: "service" | "industry" | "tool";
+  breadcrumbs: Crumb[];
+  /** Subpáginas que se listan bajo el contenido (p. ej. /servicios/x/y/). */
+  children?: { title: string; description: string; url: string }[];
+}
+
+const { entry, kind, breadcrumbs, children = [] } = Astro.props;
+const { data } = entry;
+const { Content } = await renderEntry(entry);
+
+const eyebrow = { service: "Servicio", industry: "Industria", tool: "Herramienta" }[kind];
+const related = relatedPosts(await getPosts({ includeDrafts: data.draft }), data, { limit: 3 });
+const social = data.image ? await socialImage(data.image.src, data.image.alt) : undefined;
+const serviceName = "serviceType" in data && data.serviceType ? data.serviceType : data.title;
+---
+
+<PageLayout
+  type={kind === "tool" ? "page" : kind}
+  draft={data.draft}
+  noindex={data.noindex}
+  title={seoTitle(data)}
+  description={data.description}
+  image={social}
+  breadcrumbs={breadcrumbs}
+  faqs={data.faqs}
+  datePublished={data.pubDate}
+  dateModified={data.updatedDate ?? data.pubDate}
+  service={kind === "tool" ? undefined : { name: serviceName, description: data.description }}
+>
+  <PageHeader breadcrumbs={breadcrumbs} eyebrow={eyebrow} title={data.title} lead={data.description} />
+
+  <div class="container mx-auto px-6 pb-20 md:pb-28">
+    <div class="max-w-3xl space-y-14">
+      {
+        data.image && (
+          <Image
+            src={data.image.src}
+            alt={data.image.alt}
+            widths={[640, 960, 1280]}
+            sizes="(min-width: 768px) 768px, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="w-full aspect-[16/9] object-cover rounded-2xl border border-slate-200/80"
+          />
+        )
+      }
+
+      <Prose>
+        <Content />
+      </Prose>
+
+      {
+        children.length > 0 && (
+          <section aria-labelledby="children-title">
+            <h2 id="children-title" class="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground mb-6">
+              Soluciones específicas
+            </h2>
+            <ul class="grid sm:grid-cols-2 gap-4">
+              {children.map((c) => (
+                <li class="relative p-5 rounded-2xl bg-card border border-slate-200/90 hover:border-slate-300 hover:shadow-md transition-[border-color,box-shadow] duration-300">
+                  <h3 class="font-bold text-foreground">
+                    <a href={c.url} class="after:absolute after:inset-0 hover:text-accent transition-colors">{c.title}</a>
+                  </h3>
+                  <p class="mt-2 text-[0.9375rem] text-muted-foreground leading-relaxed">{c.description}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <FaqSection faqs={data.faqs} />
+
+      <CtaBlock />
+    </div>
+
+    <div class="mt-20 max-w-5xl">
+      <RelatedPosts posts={related} title="Del blog" />
+    </div>
+  </div>
+</PageLayout>

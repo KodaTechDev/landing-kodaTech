@@ -1,0 +1,20 @@
+---
+/** /servicios/ — índice de servicios (solo los de primer nivel; las subpáginas se listan dentro de cada servicio). */
+import CollectionIndex from "@/components/content/CollectionIndex.astro";
+import { getVisible, urls } from "@/lib/content";
+
+const items = (await getVisible("servicios"))
+  .filter((s) => !s.id.includes("/"))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((s) => ({ title: s.data.title, description: s.data.description, url: urls.service(s.id), draft: s.data.draft }));
+---
+
+<CollectionIndex
+  path="/servicios/"
+  name="Servicios"
+  title="Servicios de desarrollo de software a medida"
+  seoTitle="Servicios de desarrollo de software a medida | KodaTech"
+  description="Automatización de WhatsApp y procesos, agentes de IA, sistemas administrativos, plataformas web y apps móviles a medida para empresas."
+  items={items}
+  emptyText="Estamos preparando el detalle de cada servicio."
+/>

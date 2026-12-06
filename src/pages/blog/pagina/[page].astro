@@ -1,0 +1,12 @@
+---
+/** /blog/pagina/2/, /blog/pagina/3/… — páginas siguientes del índice del blog. */
+import BlogIndex from "@/components/content/BlogIndex.astro";
+import { getBlogPages } from "@/lib/blog";
+
+export async function getStaticPaths() {
+  const pages = await getBlogPages();
+  return pages.slice(1).map((page) => ({ params: { page: String(page.current) }, props: page }));
+}
+---
+
+<BlogIndex {...Astro.props} />

@@ -1,0 +1,21 @@
+---
+/** Estilos de texto largo (Markdown) con la tipografía y colores de la marca. */
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+---
+
+<div
+  class:list={[
+    "prose prose-slate max-w-none md:prose-lg",
+    "prose-headings:font-display prose-headings:font-extrabold prose-headings:tracking-tight prose-headings:text-foreground",
+    "prose-h2:scroll-mt-28 prose-h3:scroll-mt-28",
+    "prose-p:text-muted-foreground prose-li:text-muted-foreground prose-strong:text-foreground",
+    "prose-a:text-primary prose-a:font-semibold hover:prose-a:text-accent",
+    "prose-img:rounded-2xl prose-blockquote:border-l-accent",
+    className,
+  ]}
+>
+  <slot />
+</div>

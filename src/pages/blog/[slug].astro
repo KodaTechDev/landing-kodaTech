@@ -1,0 +1,118 @@
+---
+/**
+ * Plantilla de artículo del blog: /blog/[slug]/
+ * Un solo H1 (title), tabla de contenidos de los H2, fechas visibles, FAQ al final,
+ * caja de autor, artículos relacionados y CTA. Schema: BlogPosting + BreadcrumbList (+ FAQPage).
+ */
+import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
+import PageLayout from "@/layouts/PageLayout.astro";
+import PageHeader from "@/components/content/PageHeader.astro";
+import TableOfContents from "@/components/content/TableOfContents.astro";
+import Prose from "@/components/content/Prose.astro";
+import FaqSection from "@/components/content/FaqSection.astro";
+import AuthorBox from "@/components/content/AuthorBox.astro";
+import RelatedPosts from "@/components/content/RelatedPosts.astro";
+import CtaBlock from "@/components/content/CtaBlock.astro";
+import { getPosts, getVisible, readingTime, relatedPosts, seoTitle, urls } from "@/lib/content";
+import { renderEntry } from "@/lib/render";
+import { schemaImage, socialImage } from "@/lib/images";
+import type { Crumb } from "@/lib/seo/schema";
+
+export async function getStaticPaths() {
+  const posts = await getVisible("blog");
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { data } = post;
+const author = await getEntry(data.author);
+if (!author) throw new Error(`[contenido] blog/${post.id}: el autor "${data.author.id}" no existe en src/content/autores/`);
+
+const { Content, headings } = await renderEntry(post);
+const path = urls.post(post.id);
+const breadcrumbs: Crumb[] = [
+  { name: "Inicio", path: "/" },
+  { name: "Blog", path: "/blog/" },
+  { name: data.title, path },
+];
+const related = relatedPosts(await getPosts({ includeDrafts: data.draft }), data, { exclude: post.id });
+const authorData = {
+  name: author.data.name,
+  path: urls.author(author.id),
+  jobTitle: author.data.role,
+  image: schemaImage(author.data.photo, author.data.photoAlt),
+  sameAs: [author.data.linkedin, ...author.data.sameAs],
+};
+const social = await socialImage(data.image.src, data.image.alt);
+---
+
+<PageLayout
+  type="article"
+  draft={data.draft}
+  noindex={data.noindex}
+  title={seoTitle(data)}
+  description={data.description}
+  image={social}
+  breadcrumbs={breadcrumbs}
+  faqs={data.faqs}
+  article={{
+    headline: data.title,
+    description: data.description,
+    datePublished: data.pubDate,
+    dateModified: data.updatedDate,
+    author: authorData,
+    image: social,
+    keywords: [data.keyword, ...data.keywords],
+    section: data.category,
+  }}
+>
+  <PageHeader
+    breadcrumbs={breadcrumbs}
+    eyebrow={data.category}
+    title={data.title}
+    lead={data.description}
+    pubDate={data.pubDate}
+    updatedDate={data.updatedDate}
+    author={{ name: author.data.name, url: urls.author(author.id) }}
+    readingMinutes={readingTime(post.body)}
+  />
+
+  <div class="container mx-auto px-6 pb-20 md:pb-28">
+    <div class="max-w-5xl">
+      <Image
+        src={data.image.src}
+        alt={data.image.alt}
+        widths={[640, 960, 1280]}
+        sizes="(min-width: 1024px) 1024px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="w-full aspect-[16/9] object-cover rounded-2xl border border-slate-200/80"
+      />
+    </div>
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-14 max-w-5xl">
+      <div class="lg:order-2">
+        <div class="lg:sticky lg:top-28">
+          <TableOfContents headings={headings} />
+        </div>
+      </div>
+
+      <div class="min-w-0 lg:order-1 space-y-14">
+        <Prose>
+          <Content />
+        </Prose>
+
+        <FaqSection faqs={data.faqs} />
+
+        <CtaBlock />
+
+        <AuthorBox author={author} />
+      </div>
+    </div>
+
+    <div class="mt-20 max-w-5xl">
+      <RelatedPosts posts={related} />
+    </div>
+  </div>
+</PageLayout>

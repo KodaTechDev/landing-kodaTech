@@ -1,0 +1,27 @@
+---
+/**
+ * Layout de las páginas internas (blog, servicios, industrias, herramientas, autores…):
+ * BaseLayout + Navbar + Footer, con el aviso de borrador cuando corresponde.
+ * Un borrador siempre lleva noindex (SEO.astro), aunque el frontmatter diga otra cosa.
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Navbar from "@/components/landing/Navbar";
+import Footer from "@/components/landing/Footer";
+import DraftBanner from "@/components/content/DraftBanner.astro";
+import type { SEOProps } from "@/components/seo/SEO.astro";
+
+type Props = SEOProps & { draft?: boolean };
+
+const { draft = false, ...seo } = Astro.props;
+---
+
+<BaseLayout {...seo} draft={draft}>
+  <div class="min-h-screen bg-background">
+    <Navbar client:load pathname={Astro.url.pathname} />
+    {draft && <DraftBanner />}
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>

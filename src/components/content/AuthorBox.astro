@@ -1,0 +1,37 @@
+---
+/** Caja de autor al final del artículo: foto, nombre, cargo, resumen y enlaces. */
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { urls } from "@/lib/content";
+
+interface Props {
+  author: CollectionEntry<"autores">;
+}
+
+const { id, data } = Astro.props.author;
+const url = urls.author(id);
+---
+
+<aside aria-label="Sobre el autor" class="flex flex-col sm:flex-row gap-5 p-6 rounded-2xl bg-card border border-slate-200/90">
+  <a href={url} class="shrink-0" tabindex="-1" aria-hidden="true">
+    <Image src={data.photo} alt={data.photoAlt} width={96} height={96} class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover" />
+  </a>
+  <div class="min-w-0">
+    <p class="text-[0.8125rem] font-semibold tracking-widest uppercase text-koda-cyan">Sobre el autor</p>
+    <p class="mt-1 text-lg font-bold text-foreground">
+      <a href={url} rel="author" class="hover:text-accent transition-colors">{data.name}</a>
+    </p>
+    <p class="text-sm text-muted-foreground">{data.role}</p>
+    <p class="mt-3 text-[0.9375rem] text-muted-foreground leading-relaxed">{data.shortBio}</p>
+    <p class="mt-3 flex flex-wrap gap-4 text-sm font-semibold">
+      <a href={url} class="text-primary hover:text-accent transition-colors">Ver todos sus artículos →</a>
+      {
+        data.linkedin && (
+          <a href={data.linkedin} target="_blank" rel="noopener noreferrer me" class="text-primary hover:text-accent transition-colors">
+            LinkedIn
+          </a>
+        )
+      }
+    </p>
+  </div>
+</aside>

@@ -1,0 +1,76 @@
+---
+/**
+ * Páginas propias de primer nivel desde src/content/paginas/:
+ *   empresa-de-desarrollo-de-software-venezuela.md → /empresa-de-desarrollo-de-software-venezuela/
+ * Con `type: venezuela` se añade el schema ProfessionalService (areaServed: Venezuela, Latinoamérica y España)
+ * y las secciones de servicios y proceso de la home.
+ */
+import PageLayout from "@/layouts/PageLayout.astro";
+import PageHeader from "@/components/content/PageHeader.astro";
+import Prose from "@/components/content/Prose.astro";
+import FaqSection from "@/components/content/FaqSection.astro";
+import CtaBlock from "@/components/content/CtaBlock.astro";
+import RelatedPosts from "@/components/content/RelatedPosts.astro";
+import Solutions from "@/components/landing/Solutions";
+import Process from "@/components/landing/Process";
+import { getPosts, getVisible, relatedPosts, seoTitle, urls } from "@/lib/content";
+import { renderEntry } from "@/lib/render";
+import { socialImage } from "@/lib/images";
+import type { Crumb } from "@/lib/seo/schema";
+
+export async function getStaticPaths() {
+  const pages = await getVisible("paginas");
+  return pages.map((entry) => ({ params: { pagina: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await renderEntry(entry);
+const breadcrumbs: Crumb[] = [
+  { name: "Inicio", path: "/" },
+  { name: data.title, path: urls.page(entry.id) },
+];
+const related = relatedPosts(await getPosts({ includeDrafts: data.draft }), data, { limit: 3, fill: false });
+const social = data.image ? await socialImage(data.image.src, data.image.alt) : undefined;
+const isVenezuela = data.type === "venezuela";
+---
+
+<PageLayout
+  type={data.type}
+  draft={data.draft}
+  noindex={data.noindex}
+  title={seoTitle(data)}
+  description={data.description}
+  image={social}
+  breadcrumbs={breadcrumbs}
+  faqs={data.faqs}
+  datePublished={data.pubDate}
+  dateModified={data.updatedDate ?? data.pubDate}
+>
+  <PageHeader breadcrumbs={breadcrumbs} eyebrow={isVenezuela ? "Venezuela" : undefined} title={data.title} lead={data.description} />
+
+  <div class="container mx-auto px-6 pb-16 md:pb-20">
+    <Prose class="max-w-3xl">
+      <Content />
+    </Prose>
+  </div>
+
+  {
+    isVenezuela && (
+      <>
+        <Solutions contactHref="/#contact" />
+        <Process />
+      </>
+    )
+  }
+
+  <div class="container mx-auto px-6 py-20 md:py-28">
+    <div class="max-w-3xl space-y-14">
+      <FaqSection faqs={data.faqs} />
+      <CtaBlock />
+    </div>
+    <div class="mt-20 max-w-5xl">
+      <RelatedPosts posts={related} title="Del blog" />
+    </div>
+  </div>
+</PageLayout>

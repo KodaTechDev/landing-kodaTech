@@ -1,0 +1,111 @@
+---
+/**
+ * Página de autor: /autores/[slug]/ (datos en src/content/autores/[slug].md).
+ * Foto, cargo, biografía, LinkedIn y la lista automática de sus artículos.
+ * Schema: ProfilePage + Person. Sin artículos publicados, lleva noindex.
+ */
+import { Image } from "astro:assets";
+import { getCollection, render } from "astro:content";
+import PageLayout from "@/layouts/PageLayout.astro";
+import Breadcrumbs from "@/components/seo/Breadcrumbs.astro";
+import Prose from "@/components/content/Prose.astro";
+import PostCard from "@/components/content/PostCard.astro";
+import CtaBlock from "@/components/content/CtaBlock.astro";
+import { getPosts, SHOW_DRAFTS, urls } from "@/lib/content";
+import { schemaImage } from "@/lib/images";
+import type { Crumb } from "@/lib/seo/schema";
+
+export async function getStaticPaths() {
+  const authors = await getCollection("autores");
+  return authors.map((author) => ({ params: { slug: author.id }, props: { author } }));
+}
+
+const { author } = Astro.props;
+const { data } = author;
+const { Content } = await render(author);
+const path = urls.author(author.id);
+const posts = (await getPosts({ includeDrafts: SHOW_DRAFTS })).filter((p) => p.data.author.id === author.id);
+const hasPublished = posts.some((p) => !p.data.draft);
+
+const breadcrumbs: Crumb[] = [
+  { name: "Inicio", path: "/" },
+  { name: "Blog", path: "/blog/" },
+  { name: data.name, path },
+];
+const sameAs = [data.linkedin, ...data.sameAs].filter(Boolean);
+const lastmod = posts.map((p) => p.data.updatedDate ?? p.data.pubDate).sort((a, b) => b.valueOf() - a.valueOf())[0];
+---
+
+<PageLayout
+  type="author"
+  noindex={!hasPublished}
+  title={data.seoTitle ?? `${data.name}, ${data.role} | KodaTech`}
+  description={data.description}
+  breadcrumbs={breadcrumbs}
+  dateModified={lastmod}
+  person={{
+    name: data.name,
+    path,
+    jobTitle: data.role,
+    description: data.shortBio,
+    image: schemaImage(data.photo, data.photoAlt),
+    sameAs,
+  }}
+>
+  <section class="pt-32 md:pt-40 pb-12">
+    <div class="container mx-auto px-6">
+      <Breadcrumbs items={breadcrumbs} class="mb-8" />
+      <div class="max-w-4xl flex flex-col sm:flex-row gap-8 items-start">
+        <Image
+          src={data.photo}
+          alt={data.photoAlt}
+          width={160}
+          height={160}
+          loading="eager"
+          fetchpriority="high"
+          class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover shrink-0 border border-slate-200/80"
+        />
+        <div class="min-w-0">
+          <span class="text-[0.8125rem] font-semibold tracking-widest uppercase text-koda-cyan">Autor</span>
+          <h1 class="mt-2 text-3xl md:text-[2.625rem] font-extrabold tracking-tight text-foreground leading-tight">{data.name}</h1>
+          <p class="mt-2 text-lg text-muted-foreground">{data.role}</p>
+          {
+            data.linkedin && (
+              <a
+                href={data.linkedin}
+                target="_blank"
+                rel="noopener noreferrer me"
+                class="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground hover:border-slate-300 transition-colors"
+              >
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" /></svg>
+                LinkedIn
+              </a>
+            )
+          }
+          <Prose class="mt-6">
+            <Content />
+          </Prose>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container mx-auto px-6 pb-20 md:pb-28">
+    <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground mb-6">Artículos de {data.name}</h2>
+    {
+      posts.length > 0 ? (
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl">
+          {posts.map((post) => (
+            <PostCard post={post} />
+          ))}
+        </div>
+      ) : (
+        <p class="text-muted-foreground">Todavía no hay artículos publicados.</p>
+      )
+    }
+
+    <div class="mt-20 max-w-5xl">
+      <CtaBlock />
+    </div>
+  </div>
+</PageLayout>

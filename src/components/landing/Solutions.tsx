@@ -41,7 +41,8 @@ const solutions = [
   },
 ];
 
-const Solutions = () => {
+/** `contactHref`: destino del botón (en otras páginas, "/#contact"). */
+const Solutions = ({ contactHref = "#contact" }: { contactHref?: string }) => {
   return (
     <section id="solutions" className="py-20 md:py-28 bg-section-alt">
       <div className="container mx-auto px-6">
@@ -93,7 +94,7 @@ const Solutions = () => {
             size="lg"
             className="h-12 px-8 gap-2 font-semibold bg-accent hover:bg-accent/90 text-white shadow-lg shadow-accent/20 hover:translate-y-[-1px] transition-all duration-200"
           >
-            <a href="#contact">
+            <a href={contactHref} data-cta="agendar-consulta">
               Quiero automatizar mi operación <ArrowRight size={16} />
             </a>
           </Button>

@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
     "@hookform/resolvers": "^3.10.0",
     "@radix-ui/react-accordion": "^1.2.11",

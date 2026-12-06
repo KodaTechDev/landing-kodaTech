@@ -1,0 +1,67 @@
+---
+/**
+ * Índice del blog (una página del listado paginado).
+ * Sin artículos publicados, la página lleva noindex (y queda fuera del sitemap) para no indexar una página vacía.
+ */
+import type { CollectionEntry } from "astro:content";
+import PageLayout from "@/layouts/PageLayout.astro";
+import PageHeader from "@/components/content/PageHeader.astro";
+import PostCard from "@/components/content/PostCard.astro";
+import Pagination from "@/components/content/Pagination.astro";
+import CtaBlock from "@/components/content/CtaBlock.astro";
+import type { Crumb } from "@/lib/seo/schema";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+  current: number;
+  total: number;
+  /** true si no hay ningún artículo publicado. */
+  empty: boolean;
+}
+
+const { posts, current, total, empty } = Astro.props;
+const path = current === 1 ? "/blog/" : `/blog/pagina/${current}/`;
+const breadcrumbs: Crumb[] = [
+  { name: "Inicio", path: "/" },
+  { name: "Blog", path: "/blog/" },
+  ...(current > 1 ? [{ name: `Página ${current}`, path }] : []),
+];
+const suffix = current > 1 ? ` (página ${current})` : "";
+const lastmod = posts.map((p) => p.data.updatedDate ?? p.data.pubDate).sort((a, b) => b.valueOf() - a.valueOf())[0];
+---
+
+<PageLayout
+  type="blog"
+  noindex={empty}
+  title={`Blog de software a medida y automatización${suffix} | KodaTech`}
+  description="Guías y casos prácticos sobre desarrollo de software a medida, automatización de procesos, WhatsApp y agentes de IA para empresas."
+  breadcrumbs={breadcrumbs}
+  dateModified={lastmod}
+>
+  <PageHeader
+    breadcrumbs={breadcrumbs}
+    eyebrow="Blog"
+    title={current > 1 ? `Blog de KodaTech: página ${current}` : "Blog de KodaTech"}
+    lead="Guías prácticas sobre software a medida, automatización de procesos, WhatsApp y agentes de IA para empresas."
+  />
+
+  <div class="container mx-auto px-6 pb-20 md:pb-28">
+    {
+      posts.length > 0 ? (
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl">
+          {posts.map((post) => (
+            <PostCard post={post} headingLevel={2} />
+          ))}
+        </div>
+      ) : (
+        <p class="max-w-2xl text-lg text-muted-foreground">Muy pronto publicaremos los primeros artículos.</p>
+      )
+    }
+
+    <Pagination current={current} total={total} />
+
+    <div class="mt-20 max-w-5xl">
+      <CtaBlock />
+    </div>
+  </div>
+</PageLayout>
