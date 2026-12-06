@@ -26,7 +26,8 @@ const lastmodOf = (html) => html.match(/<meta property="og:updated_time" content
 export default defineConfig({
   // Dominio canónico (con www). kodatech.dev redirige con 308 a este dominio en Vercel.
   site: SITE_URL,
-  // Todas las URLs terminan en "/" (también lo fuerza Vercel con "trailingSlash": true en vercel.json).
+  // Todas las URLs terminan en "/". En Vercel, la última regla de vercel.json → redirects redirige con 301
+  // cualquier URL sin barra final a su versión con barra (excepto /api/ y archivos con extensión).
   trailingSlash: "always",
   output: "static",
   build: {

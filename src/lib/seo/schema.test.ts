@@ -74,4 +74,8 @@ describe("redirecciones (vercel.json)", () => {
       expect(r.destination).toMatch(/\/$/);
     }
   });
+
+  it("la regla genérica de barra final es la última", () => {
+    expect(vercel.redirects.at(-1)?.destination).toBe("/:path/");
+  });
 });

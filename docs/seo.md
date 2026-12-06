@@ -52,7 +52,9 @@ El archivo central es **`vercel.json` → `redirects`**. El hosting es Vercel, y
 { "source": "/url-vieja/", "destination": "/url-nueva/", "statusCode": 301 }
 ```
 
-`npm test` comprueba que todas las redirecciones sean 301 y apunten a URLs con barra final.
+La **última** regla de la lista es genérica: redirige con 301 cualquier URL sin barra final a la misma URL con barra (`/blog/x` → `/blog/x/`). Excluye `/api/` y los archivos con extensión. Añade siempre las redirecciones nuevas **encima** de esa regla, para que cada URL antigua llegue a la nueva en un solo salto 301.
+
+`npm test` comprueba que todas las redirecciones sean 301, que apunten a URLs con barra final y que la regla genérica sea la última.
 
 ## Sitemap y robots.txt
 

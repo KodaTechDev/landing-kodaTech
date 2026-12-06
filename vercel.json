@@ -4,10 +4,11 @@
   "installCommand": "npm install",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "trailingSlash": true,
   "redirects": [
     { "source": "/projects", "destination": "/proyectos/", "statusCode": 301 },
-    { "source": "/projects/", "destination": "/proyectos/", "statusCode": 301 }
+    { "source": "/projects/", "destination": "/proyectos/", "statusCode": 301 },
+
+    { "source": "/:path((?!api(?:/|$))[^.]*[^./])", "destination": "/:path/", "statusCode": 301 }
   ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" }
