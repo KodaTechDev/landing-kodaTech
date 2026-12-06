@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/Reveal";
 import { ArrowRight, Linkedin } from "lucide-react";
 import { TEAM } from "@/data/team";
 
@@ -11,10 +11,6 @@ const initials = (name: string) =>
     .join("");
 
 const Story = () => {
-  const scrollToContact = () => {
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <section id="about" className="relative py-20 md:py-28 bg-hero-bg overflow-hidden">
       {/* Ambient effects */}
@@ -25,25 +21,24 @@ const Story = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+          <Reveal
+            as="div"
+            y={20}
+            duration={0.7}
             className="text-center mb-14 max-w-2xl mx-auto"
           >
             <span className="text-xs font-semibold tracking-widest uppercase text-accent">Quiénes somos</span>
             <h2 className="mt-3 text-3xl md:text-[2.5rem] font-extrabold tracking-tight text-white leading-tight text-balance">
               Ingenieros obsesionados con resolver problemas reales
             </h2>
-          </motion.div>
+          </Reveal>
 
           <div className="grid md:grid-cols-2 gap-10 items-start">
-            <motion.div
-              initial={{ opacity: 0, x: -16 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.1 }}
+            <Reveal
+              as="div"
+              x={-16}
+              delay={0.1}
+              duration={0.7}
               className="space-y-5 text-white/55 text-base md:text-[1.0625rem] leading-relaxed"
             >
               <p>
@@ -56,20 +51,20 @@ const Story = () => {
               <p>
                 Desde Caracas, Venezuela, servimos a empresas de Latinoamérica y España que quieren dejar de operar con parches y empezar a escalar con sistemas serios.
               </p>
-              <button
-                onClick={scrollToContact}
+              <a
+                href="#contact"
                 className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white/60 hover:text-accent transition-colors group"
               >
                 Conoce cómo podemos ayudarte
                 <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
-              </button>
-            </motion.div>
+              </a>
+            </Reveal>
 
-            <motion.div
-              initial={{ opacity: 0, x: 16 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.2 }}
+            <Reveal
+              as="div"
+              x={16}
+              delay={0.2}
+              duration={0.7}
               className="relative"
             >
               <ul className="space-y-4">
@@ -116,7 +111,7 @@ const Story = () => {
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </Reveal>
           </div>
         </div>
       </div>

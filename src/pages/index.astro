@@ -1,0 +1,37 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Navbar from "@/components/landing/Navbar";
+import Hero from "@/components/landing/Hero";
+import TrustBar from "@/components/landing/TrustBar";
+import Problem from "@/components/landing/Problem";
+import Solutions from "@/components/landing/Solutions";
+import ValueProp from "@/components/landing/ValueProp";
+import Process from "@/components/landing/Process";
+import Story from "@/components/landing/Story";
+import Projects from "@/components/landing/Projects";
+import Contact from "@/components/landing/Contact";
+import ContactForm from "@/components/landing/ContactForm";
+import Footer from "@/components/landing/Footer";
+---
+
+<BaseLayout
+  title="Desarrollo de software a medida y automatización | KodaTech"
+  description="Automatizamos WhatsApp, procesos e inventario, y creamos agentes de IA, tiendas online y apps a medida para empresas de Latinoamérica y España."
+>
+  <div class="min-h-screen bg-background">
+    <!-- Islas: solo Navbar (scroll + menú móvil) y el formulario cargan JavaScript. -->
+    <Navbar client:load pathname={Astro.url.pathname} />
+    <Hero />
+    <TrustBar />
+    <Problem />
+    <Solutions />
+    <ValueProp />
+    <Process />
+    <Story />
+    <Projects />
+    <Contact>
+      <ContactForm slot="form" client:idle />
+    </Contact>
+    <Footer />
+  </div>
+</BaseLayout>

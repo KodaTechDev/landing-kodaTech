@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/Reveal";
 import { ShieldCheck, Headphones, Code2, Rocket } from "lucide-react";
 
 const signals = [
@@ -14,17 +14,17 @@ const TrustBar = () => {
       <div className="container mx-auto px-6">
         <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-3">
           {signals.map((signal, i) => (
-            <motion.div
+            <Reveal
               key={signal.text}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
+              as="div"
+              y={8}
+              delay={0.3 + i * 0.1}
+              duration={0.5}
               className="flex items-center gap-2 text-slate-600"
             >
               <signal.icon size={17} className="text-koda-cyan shrink-0" />
               <span className="text-[0.9375rem] md:text-base font-medium whitespace-nowrap">{signal.text}</span>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>

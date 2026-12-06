@@ -1,0 +1,64 @@
+---
+/**
+ * Layout base de todas las páginas.
+ * En la fase 2 el bloque de metadatos se sustituye por el componente SEO.
+ */
+import "@/index.css";
+import WhatsAppButton from "@/components/WhatsAppButton";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Icono del sitio: archivos en /public/. Deben ser cuadrados; Google descarta los que no lo son. -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="KodaTech" />
+    <meta name="theme-color" content="#0C2D5A" />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical.href} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@KodaTech" />
+
+    <!-- Activa las animaciones de entrada solo si hay JavaScript (sin JS, todo se ve). -->
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </head>
+
+  <body>
+    <slot />
+    <WhatsAppButton />
+
+    <!-- Animaciones de entrada (<Reveal>): ~400 bytes, sin React. -->
+    <script is:inline>
+      (function () {
+        var els = document.querySelectorAll("[data-reveal]");
+        var show = function (el) { el.classList.add("is-revealed"); };
+        if (!("IntersectionObserver" in window)) { els.forEach(show); return; }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+          });
+        });
+        els.forEach(function (el) {
+          if (el.getAttribute("data-reveal") === "load") show(el); else io.observe(el);
+        });
+      })();
+    </script>
+  </body>
+</html>

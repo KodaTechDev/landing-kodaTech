@@ -1,0 +1,14 @@
+---
+// Versión básica (igual a la actual). En la fase 2 se completa: noindex y enlaces a la home y al blog.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Página no encontrada | KodaTech" description="La página que buscas no existe o cambió de dirección.">
+  <div class="flex min-h-screen items-center justify-center bg-muted px-6">
+    <div class="text-center">
+      <p class="mb-3 text-sm font-semibold tracking-widest uppercase text-accent">Error 404</p>
+      <h1 class="mb-6 text-4xl font-bold">Página no encontrada</h1>
+      <a href="/" class="text-primary underline hover:text-primary/90">Volver al inicio</a>
+    </div>
+  </div>
+</BaseLayout>

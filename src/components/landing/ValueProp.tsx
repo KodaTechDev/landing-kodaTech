@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/Reveal";
 import { Fingerprint, GitBranch, MessageSquareText, Scaling, Eye, Target } from "lucide-react";
 
 const points = [
@@ -39,27 +39,26 @@ const ValueProp = () => {
     <section className="py-20 md:py-28">
       <div className="container mx-auto px-6">
         <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+          <Reveal
+            as="div"
+            y={20}
+            duration={0.7}
             className="text-center mb-14 max-w-2xl mx-auto"
           >
             <span className="text-[0.8125rem] font-semibold tracking-widest uppercase text-accent">Por qué KodaTech</span>
             <h2 className="mt-3 text-3xl md:text-[2.625rem] font-extrabold tracking-tight text-foreground leading-tight text-balance">
               No somos una fábrica de software. Somos tu equipo técnico.
             </h2>
-          </motion.div>
+          </Reveal>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {points.map((point, i) => (
-              <motion.div
+              <Reveal
                 key={i}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 + i * 0.1, duration: 0.6 }}
+                as="div"
+                y={14}
+                delay={0.1 + i * 0.1}
+                duration={0.6}
                 className="flex gap-4 p-5"
               >
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/10 to-koda-cyan/8 flex items-center justify-center shrink-0">
@@ -69,7 +68,7 @@ const ValueProp = () => {
                   <h3 className="font-bold text-foreground text-base">{point.title}</h3>
                   <p className="text-muted-foreground text-[0.9375rem] md:text-base mt-2 leading-relaxed">{point.desc}</p>
                 </div>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>

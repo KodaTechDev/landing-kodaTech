@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/Reveal";
 import { MessageCircle, Bot, Cog, Layers, Globe, Smartphone, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -42,18 +42,13 @@ const solutions = [
 ];
 
 const Solutions = () => {
-  const scrollToContact = () => {
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <section id="solutions" className="py-20 md:py-28 bg-section-alt">
       <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+        <Reveal
+          as="div"
+          y={20}
+          duration={0.7}
           className="text-center max-w-2xl mx-auto mb-14"
         >
           <span className="text-[0.8125rem] font-semibold tracking-widest uppercase text-koda-cyan">Nuestros servicios</span>
@@ -63,16 +58,16 @@ const Solutions = () => {
           <p className="mt-4 text-muted-foreground text-[1.0625rem] md:text-lg leading-relaxed">
             No vendemos tecnología por venderla. Cada solución está diseñada para generar un impacto medible en tu operación.
           </p>
-        </motion.div>
+        </Reveal>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
           {solutions.map((s, i) => (
-            <motion.div
+            <Reveal
               key={s.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 + i * 0.1, duration: 0.6 }}
+              as="div"
+              y={20}
+              delay={0.1 + i * 0.1}
+              duration={0.6}
               className="group relative p-6 rounded-2xl bg-card border border-slate-200/90 hover:border-slate-300 hover:shadow-md transition-[border-color,box-shadow] duration-300"
             >
               <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-4">
@@ -83,25 +78,26 @@ const Solutions = () => {
               </div>
               <h3 className="text-[1.0625rem] font-bold text-foreground mb-2">{s.title}</h3>
               <p className="text-muted-foreground leading-relaxed text-[0.9375rem] md:text-base">{s.description}</p>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.3 }}
+        <Reveal
+          as="div"
+          delay={0.3}
+          duration={0.7}
           className="mt-12 text-center"
         >
           <Button
+            asChild
             size="lg"
             className="h-12 px-8 gap-2 font-semibold bg-accent hover:bg-accent/90 text-white shadow-lg shadow-accent/20 hover:translate-y-[-1px] transition-all duration-200"
-            onClick={scrollToContact}
           >
-            Quiero automatizar mi operación <ArrowRight size={16} />
+            <a href="#contact">
+              Quiero automatizar mi operación <ArrowRight size={16} />
+            </a>
           </Button>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );

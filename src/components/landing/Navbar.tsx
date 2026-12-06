@@ -1,8 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { motion, AnimatePresence } from "framer-motion";
-import { Link, useLocation, useNavigate } from "react-router-dom";
 import { BrandBannerLogo } from "@/components/landing/BrandBannerLogo";
 
 const navLinks = [
@@ -31,14 +29,19 @@ function isOverDarkPageBehindNav(sampleY = 52): boolean {
   return false;
 }
 
-const Navbar = () => {
+/**
+ * Isla de Astro (client:load): necesita JavaScript para el estado del scroll y el menú móvil.
+ * `pathname` llega desde la página .astro (Astro.url.pathname).
+ */
+const Navbar = ({ pathname = "/" }: { pathname?: string }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [solidLight, setSolidLight] = useState(false);
-  const location = useLocation();
-  const navigate = useNavigate();
-  const isHome = location.pathname === "/";
+  const isHome = pathname === "/";
+  const navigate = (href: string) => {
+    window.location.href = href;
+  };
 
   const updateActiveFromScroll = useCallback(() => {
     const y = window.scrollY;
@@ -133,9 +136,9 @@ const Navbar = () => {
                 <BrandBannerLogo chip="md" />
               </a>
             ) : (
-              <Link to="/" className="flex items-center shrink-0 min-w-0 ml-0.5 sm:ml-1">
+              <a href="/" className="flex items-center shrink-0 min-w-0 ml-0.5 sm:ml-1">
                 <BrandBannerLogo chip="md" />
-              </Link>
+              </a>
             )}
 
             <div className="hidden md:flex items-center gap-0.5 translate-y-1 sm:translate-y-1.5">
@@ -158,9 +161,9 @@ const Navbar = () => {
                     {content}
                   </a>
                 ) : (
-                  <Link key={link.id} to={`/${link.href}`} className={linkClass}>
+                  <a key={link.id} href={`/${link.href}`} className={linkClass}>
                     {content}
-                  </Link>
+                  </a>
                 );
               })}
             </div>
@@ -185,15 +188,16 @@ const Navbar = () => {
             </button>
           </div>
 
-          <AnimatePresence>
-            {mobileOpen && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className="md:hidden overflow-hidden border-t border-slate-200/70 bg-white/90 backdrop-blur-xl"
-              >
+          {/* Menú móvil: se despliega con CSS (grid-rows 0fr → 1fr), sin framer-motion. */}
+          <div
+            className={`md:hidden grid transition-[grid-template-rows,opacity] duration-200 ${
+              mobileOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+            }`}
+            aria-hidden={!mobileOpen}
+            {...(mobileOpen ? {} : { inert: "" })}
+          >
+            <div className="min-h-0 overflow-hidden">
+              <div className="border-t border-slate-200/70 bg-white/90 backdrop-blur-xl">
                 <div className="px-3 pb-3 flex flex-col gap-0.5 pt-1">
                   {navLinks.map((link) => {
                     const active = activeSection === link.id;
@@ -224,9 +228,9 @@ const Navbar = () => {
                     Agendar consulta gratis
                   </Button>
                 </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+              </div>
+            </div>
+          </div>
         </nav>
       </div>
     </header>

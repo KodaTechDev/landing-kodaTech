@@ -1,0 +1,56 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Navbar from "@/components/landing/Navbar";
+import Footer from "@/components/landing/Footer";
+import { ProjectCard } from "@/components/landing/ProjectCard";
+import { Reveal } from "@/components/Reveal";
+import { OWN_PROJECTS } from "@/data/projects";
+import { ArrowLeft } from "lucide-react";
+---
+
+<BaseLayout
+  title="Proyectos de software a medida | KodaTech"
+  description="Proyectos de software a medida desarrollados por KodaTech: plataformas, catálogos digitales para WhatsApp y sistemas de gestión para empresas."
+>
+  <div class="min-h-screen bg-background">
+    <Navbar client:load pathname={Astro.url.pathname} />
+
+    <section class="pt-32 md:pt-40 pb-20 md:pb-28">
+      <div class="container mx-auto px-6">
+        <a
+          href="/#projects"
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors mb-8"
+        >
+          <ArrowLeft size={16} />
+          Volver al inicio
+        </a>
+
+        <Reveal y={20} duration={0.7} className="max-w-2xl mb-16">
+          <span class="text-[0.8125rem] font-semibold tracking-widest uppercase text-koda-cyan">
+            Nuestro trabajo
+          </span>
+          <h1 class="mt-3 text-3xl md:text-[2.625rem] font-extrabold tracking-tight text-foreground leading-tight text-balance">
+            Todos los proyectos
+          </h1>
+        </Reveal>
+
+        <div class="mb-16">
+          <h2 class="text-xl font-bold text-foreground mb-6">Proyectos propios</h2>
+          <div class="grid md:grid-cols-2 gap-6 max-w-5xl">
+            {
+              OWN_PROJECTS.map((p, i) => (
+                <Reveal y={20} delay={0.05 * i} duration={0.5}>
+                  <ProjectCard p={p} />
+                </Reveal>
+              ))
+            }
+          </div>
+        </div>
+
+        {/* Proyectos en los que hemos participado (PARTNER_PROJECTS): oculto, igual que antes. */}
+      </div>
+    </section>
+
+    <Footer />
+  </div>
+</BaseLayout>

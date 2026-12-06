@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/Reveal";
 import { ArrowRight, Clock, Sparkles, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -9,10 +9,6 @@ const stats = [
 ];
 
 const Hero = () => {
-  const scrollToContact = () => {
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <section id="hero" className="relative min-h-[90vh] flex items-center overflow-hidden bg-hero-bg">
       {/* Ambient glow effects */}
@@ -32,49 +28,59 @@ const Hero = () => {
 
       <div className="container mx-auto px-6 pt-28 sm:pt-32 pb-16 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
+          <Reveal
+            as="div"
+            y={12}
+            delay={0.2}
+            duration={0.7}
+            trigger="load"
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-accent/30 bg-accent/[0.08] text-accent text-xs font-semibold tracking-wide uppercase mb-8"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
             Desarrollo de software a medida
-          </motion.div>
+          </Reveal>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+          <Reveal
+            as="h1"
+            y={24}
+            delay={0.4}
+            duration={0.8}
+            trigger="load"
             className="text-[1.75rem] sm:text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.1] text-white text-balance"
           >
             Desarrollo de software a medida: tu operación manual convertida en{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-accent to-koda-cyan">
               un sistema que trabaja por ti
             </span>
-          </motion.h1>
+          </Reveal>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.7 }}
+          <Reveal
+            as="p"
+            y={20}
+            delay={0.7}
+            duration={0.7}
+            trigger="load"
             className="mt-6 text-lg md:text-xl text-white/60 max-w-xl mx-auto leading-relaxed font-light"
           >
             Eliminamos hojas de cálculo, WhatsApp y procesos manuales. Los reemplazamos con software que ahorra horas, reduce errores y te da control total de tu negocio.
-          </motion.p>
+          </Reveal>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 1.0 }}
+          <Reveal
+            as="div"
+            y={20}
+            delay={1.0}
+            duration={0.7}
+            trigger="load"
             className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
           >
             <Button
+              asChild
               size="lg"
               className="px-8 h-12 gap-2 text-[0.938rem] font-semibold bg-accent hover:bg-accent/90 text-white shadow-xl shadow-accent/25 hover:shadow-accent/35 hover:translate-y-[-1px] transition-all duration-200"
-              onClick={scrollToContact}
             >
-              Agenda tu consulta gratuita <ArrowRight size={16} />
+              <a href="#contact">
+                Agenda tu consulta gratuita <ArrowRight size={16} />
+              </a>
             </Button>
             <a
               href="#solutions"
@@ -82,14 +88,16 @@ const Hero = () => {
             >
               Conoce nuestros servicios
             </a>
-          </motion.div>
+          </Reveal>
         </div>
 
         {/* Stats strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.3 }}
+        <Reveal
+          as="div"
+          y={20}
+          delay={1.3}
+          duration={0.7}
+          trigger="load"
           className="mt-20 max-w-2xl mx-auto"
         >
           <div className="grid grid-cols-3 divide-x divide-white/[0.08]">
@@ -103,7 +111,7 @@ const Hero = () => {
               </div>
             ))}
           </div>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );

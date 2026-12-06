@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/Reveal";
 import {
   FileSpreadsheet,
   AlertTriangle,
@@ -45,11 +45,10 @@ const Problem = () => {
   return (
     <section className="py-20 md:py-28">
       <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+        <Reveal
+          as="div"
+          y={20}
+          duration={0.7}
           className="text-center mb-14 max-w-2xl mx-auto"
         >
           <span className="text-[0.8125rem] font-semibold tracking-widest uppercase text-accent">El problema</span>
@@ -59,16 +58,16 @@ const Problem = () => {
           <p className="mt-4 text-muted-foreground text-[1.0625rem] md:text-lg leading-relaxed">
             Si tu equipo depende de Excel, WhatsApp y procesos manuales, estás perdiendo tiempo, dinero y oportunidades todos los días.
           </p>
-        </motion.div>
+        </Reveal>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
           {painPoints.map((point, i) => (
-            <motion.div
+            <Reveal
               key={i}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 + i * 0.1, duration: 0.6 }}
+              as="div"
+              y={16}
+              delay={0.1 + i * 0.1}
+              duration={0.6}
               className="group p-5 rounded-xl border border-border bg-card hover:border-accent/25 hover:shadow-sm transition-[border-color,box-shadow] duration-200"
             >
               <div className="w-9 h-9 rounded-lg bg-accent/8 flex items-center justify-center mb-3.5 group-hover:bg-accent/12 transition-colors">
@@ -76,7 +75,7 @@ const Problem = () => {
               </div>
               <h3 className="font-bold text-foreground text-base mb-2">{point.title}</h3>
               <p className="text-muted-foreground text-[0.9375rem] md:text-base leading-relaxed">{point.text}</p>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>
