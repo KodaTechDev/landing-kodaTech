@@ -1,6 +1,6 @@
 ---
 /** Caja de autor al final del artículo: foto, nombre, cargo, resumen y enlaces. */
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { urls } from "@/lib/content";
 
@@ -14,7 +14,7 @@ const url = urls.author(id);
 
 <aside aria-label="Sobre el autor" class="flex flex-col sm:flex-row gap-5 p-6 rounded-2xl bg-card border border-slate-200/90">
   <a href={url} class="shrink-0" tabindex="-1" aria-hidden="true">
-    <Image src={data.photo} alt={data.photoAlt} width={96} height={96} class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover" />
+    <Picture formats={["avif", "webp"]} fallbackFormat="webp" src={data.photo} alt={data.photoAlt} width={96} height={96} class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover" />
   </a>
   <div class="min-w-0">
     <p class="text-[0.8125rem] font-semibold tracking-widest uppercase text-koda-cyan">Sobre el autor</p>

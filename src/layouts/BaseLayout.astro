@@ -4,6 +4,7 @@
  * Los metadatos SEO y el schema se generan en <SEO /> a partir de las props de cada página.
  */
 import "@/index.css";
+import { Font } from "astro:assets";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import SEO, { type SEOProps } from "@/components/seo/SEO.astro";
 
@@ -22,6 +23,10 @@ const seo = Astro.props;
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico" />
     <meta name="author" content="KodaTech" />
     <meta name="theme-color" content="#0C2D5A" />
+
+    <!-- Fuentes propias (astro.config.mjs → fonts): @font-face con display: swap + precarga del woff2. -->
+    <Font cssVariable="--font-sora" preload />
+    <Font cssVariable="--font-outfit" preload />
 
     <SEO {...seo} />
     <link rel="alternate" type="application/rss+xml" title="Blog de KodaTech" href="/blog/rss.xml" />

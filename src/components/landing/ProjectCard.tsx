@@ -1,6 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/data/projects";
+import { PROJECT_IMAGES } from "@/lib/landing-images";
+import { Picture } from "@/components/Picture";
 
 const accentStyles: Record<Project["accent"], { chip: string; icon: string }> = {
   orange: {
@@ -30,15 +32,7 @@ export const ProjectCard = ({ p, className }: { p: Project; className?: string }
       {p.image && (
         // Caja de proporción fija: misma altura en todas las tarjetas; la imagen entra completa (object-contain).
         <div className="mb-6 aspect-[16/10] overflow-hidden rounded-xl border border-slate-200/80 bg-white">
-          <img
-            src={p.image.src}
-            alt={p.image.alt}
-            width={p.image.width}
-            height={p.image.height}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-contain"
-          />
+          <Picture picture={PROJECT_IMAGES.get(p.image.src)!} alt={p.image.alt} className="h-full w-full object-contain" />
         </div>
       )}
 
@@ -47,7 +41,7 @@ export const ProjectCard = ({ p, className }: { p: Project; className?: string }
           <p.icon size={19} />
         </div>
         <span className={`inline-flex items-center gap-1.5 text-[0.75rem] font-semibold tracking-wide uppercase rounded-full px-3 py-1 border ${styles.chip}`}>
-          {p.logo && <img src={p.logo} alt="" className="h-3.5 w-auto rounded-sm" />}
+          {p.logo && <Picture picture={PROJECT_IMAGES.get(p.logo)!} alt="" className="h-3.5 w-auto rounded-sm" />}
           {p.tag}
         </span>
       </div>

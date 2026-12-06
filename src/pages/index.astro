@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Navbar from "@/components/landing/Navbar";
+import SiteHeader from "@/components/landing/SiteHeader.astro";
 import Hero from "@/components/landing/Hero";
 import TrustBar from "@/components/landing/TrustBar";
 import Problem from "@/components/landing/Problem";
@@ -21,8 +21,8 @@ import Footer from "@/components/landing/Footer";
   dateModified={new Date("2026-11-25")}
 >
   <div class="min-h-screen bg-background">
-    <!-- Islas: solo Navbar (scroll + menú móvil) y el formulario cargan JavaScript. -->
-    <Navbar client:load pathname={Astro.url.pathname} />
+    <!-- Única isla de React: el formulario (se carga al acercarse a la sección). El menú usa un script pequeño. -->
+    <SiteHeader />
     <Hero />
     <TrustBar />
     <Problem />
@@ -32,7 +32,7 @@ import Footer from "@/components/landing/Footer";
     <Story />
     <Projects />
     <Contact>
-      <ContactForm slot="form" client:idle />
+      <ContactForm slot="form" client:visible={{ rootMargin: "400px" }} />
     </Contact>
     <Footer />
   </div>

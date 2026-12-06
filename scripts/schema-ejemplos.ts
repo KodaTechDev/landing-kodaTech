@@ -16,7 +16,7 @@ const autor: PersonData = {
   path: "/autores/asdrubal-asencio/",
   jobTitle: "CEO y cofundador de KodaTech",
   description: "Ingeniero en informática. Dirige proyectos de software a medida y automatización.",
-  image: { src: "/images/equipo/asdrubal-asencio.webp", width: 400, height: 400, alt: "Asdrúbal Asencio" },
+  image: { src: "/og/kodatech-og-default.png", width: 1200, height: 630, alt: "Asdrúbal Asencio" },
   sameAs: ["https://www.linkedin.com/in/EJEMPLO/"],
 };
 

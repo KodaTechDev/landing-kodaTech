@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import { existsSync, readFileSync } from "node:fs";
@@ -34,6 +34,32 @@ export default defineConfig({
     // /proyectos/ → dist/proyectos/index.html
     format: "directory",
   },
+  // Fuentes servidas desde el propio dominio (Astro las descarga de Google en el build):
+  // sin @import a fonts.googleapis.com que bloquee el render, font-display: swap,
+  // fuentes de respaldo ajustadas a las métricas (menos salto de diseño) y precarga en BaseLayout.
+  // Sora y Outfit son variables: un solo archivo woff2 (latin) por familia cubre todos los pesos.
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: "Sora",
+      cssVariable: "--font-sora",
+      weights: ["400 800"],
+      styles: ["normal"],
+      subsets: ["latin"],
+      display: "swap",
+      fallbacks: ["sans-serif"],
+    },
+    {
+      provider: fontProviders.google(),
+      name: "Outfit",
+      cssVariable: "--font-outfit",
+      weights: ["300 700"],
+      styles: ["normal"],
+      subsets: ["latin"],
+      display: "swap",
+      fallbacks: ["sans-serif"],
+    },
+  ],
   integrations: [
     react(),
     sitemap({

@@ -1,6 +1,8 @@
 import { Reveal } from "@/components/Reveal";
 import { ArrowRight, Linkedin } from "lucide-react";
 import { TEAM } from "@/data/team";
+import { TEAM_PHOTOS } from "@/lib/landing-images";
+import { Picture } from "@/components/Picture";
 
 const initials = (name: string) =>
   name
@@ -74,13 +76,9 @@ const Story = () => {
                     className="flex items-center gap-4 sm:gap-5 p-5 rounded-2xl bg-white/[0.04] border border-white/[0.08]"
                   >
                     {member.photo ? (
-                      <img
-                        src={member.photo}
+                      <Picture
+                        picture={TEAM_PHOTOS.get(member.photo)!}
                         alt={`Foto de ${member.name}`}
-                        width={72}
-                        height={72}
-                        loading="lazy"
-                        decoding="async"
                         className="w-[4.25rem] h-[4.25rem] sm:w-[4.5rem] sm:h-[4.5rem] rounded-full object-cover shrink-0"
                       />
                     ) : (

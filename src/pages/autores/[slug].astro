@@ -4,7 +4,7 @@
  * Foto, cargo, biografía, LinkedIn y la lista automática de sus artículos.
  * Schema: ProfilePage + Person. Sin artículos publicados, lleva noindex.
  */
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import { getCollection, render } from "astro:content";
 import PageLayout from "@/layouts/PageLayout.astro";
 import Breadcrumbs from "@/components/seo/Breadcrumbs.astro";
@@ -56,7 +56,7 @@ const lastmod = posts.map((p) => p.data.updatedDate ?? p.data.pubDate).sort((a, 
     <div class="container mx-auto px-6">
       <Breadcrumbs items={breadcrumbs} class="mb-8" />
       <div class="max-w-4xl flex flex-col sm:flex-row gap-8 items-start">
-        <Image
+        <Picture formats={["avif", "webp"]} fallbackFormat="webp"
           src={data.photo}
           alt={data.photoAlt}
           width={160}

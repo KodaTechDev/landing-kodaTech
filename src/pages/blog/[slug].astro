@@ -4,7 +4,7 @@
  * Un solo H1 (title), tabla de contenidos de los H2, fechas visibles, FAQ al final,
  * caja de autor, artículos relacionados y CTA. Schema: BlogPosting + BreadcrumbList (+ FAQPage).
  */
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import { getEntry } from "astro:content";
 import PageLayout from "@/layouts/PageLayout.astro";
 import PageHeader from "@/components/content/PageHeader.astro";
@@ -80,7 +80,7 @@ const social = await socialImage(data.image.src, data.image.alt);
 
   <div class="container mx-auto px-6 pb-20 md:pb-28">
     <div class="max-w-5xl">
-      <Image
+      <Picture formats={["avif", "webp"]} fallbackFormat="webp"
         src={data.image.src}
         alt={data.image.alt}
         widths={[640, 960, 1280]}

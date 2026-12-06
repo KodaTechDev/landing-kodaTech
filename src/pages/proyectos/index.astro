@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Navbar from "@/components/landing/Navbar";
+import SiteHeader from "@/components/landing/SiteHeader.astro";
 import Footer from "@/components/landing/Footer";
 import { ProjectCard } from "@/components/landing/ProjectCard";
 import { Reveal } from "@/components/Reveal";
@@ -23,7 +23,7 @@ const breadcrumbs: Crumb[] = [
   description="Proyectos de software a medida desarrollados por KodaTech: plataformas, catálogos digitales para WhatsApp y sistemas de gestión para empresas."
 >
   <div class="min-h-screen bg-background">
-    <Navbar client:load pathname={Astro.url.pathname} />
+    <SiteHeader />
 
     <section class="pt-32 md:pt-40 pb-20 md:pb-28">
       <div class="container mx-auto px-6">

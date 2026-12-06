@@ -1,6 +1,6 @@
 ---
 /** Tarjeta de artículo para listados (blog, relacionados, autor). */
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { formatDate, isoDate, urls } from "@/lib/content";
 
@@ -17,7 +17,7 @@ const Heading = `h${headingLevel}` as "h2" | "h3";
 
 <article class="group relative h-full flex flex-col rounded-2xl bg-card border border-slate-200/90 overflow-hidden hover:border-slate-300 hover:shadow-md transition-[border-color,box-shadow] duration-300">
   <div class="aspect-[16/9] overflow-hidden bg-section-alt">
-    <Image
+    <Picture formats={["avif", "webp"]} fallbackFormat="webp"
       src={data.image.src}
       alt={data.image.alt}
       widths={[400, 640, 800]}

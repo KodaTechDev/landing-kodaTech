@@ -51,3 +51,11 @@ El frontmatter se valida al compilar (`src/content.config.ts`): si falta un camp
 3. Al terminar el deploy de producción, la GitHub Action de IndexNow avisa a Bing de las URLs nuevas o cambiadas.
 
 Ejemplos de referencia (borradores): `src/content/blog/ejemplo-como-automatizar-pedidos-por-whatsapp.md` y `src/content/servicios/automatizacion-de-whatsapp.md`.
+
+## Imágenes y fuentes
+
+- Las imágenes van en `src/assets/`, no en `public/`. Astro genera AVIF y WebP en varios tamaños, con `width` y `height`, y carga en diferido todas menos la principal de la página.
+- El `alt` es obligatorio: en el frontmatter (`image.alt`, `photoAlt`) y en los componentes (`<Picture alt>`).
+- Imágenes del landing (logo, equipo, proyectos): se importan en `src/data/team.ts` y `src/data/projects.ts` y se procesan en `src/lib/landing-images.ts`.
+- Fuentes (Sora y Outfit): se configuran en `astro.config.mjs` → `fonts`. Se sirven desde el propio dominio, con `font-display: swap` y precarga.
+- Si usas otro componente de `src/components/ui/`, añádelo a `content` en `tailwind.config.ts`; si no, sus estilos no se generan.
