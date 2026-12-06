@@ -1,11 +1,31 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
+import { existsSync, readFileSync } from "node:fs";
+
+const SITE_URL = "https://www.kodatech.dev";
+const OUT_DIR = new URL("./dist/", import.meta.url);
+
+/**
+ * Lee el HTML ya generado de una URL del sitio. El sitemap se crea al final del build,
+ * así que cada página ya está en dist/ y su <head> es la única fuente de verdad:
+ *  - meta robots con "noindex"  → la página no entra al sitemap
+ *  - og:updated_time            → <lastmod> (sale de dateModified / la fecha de actualización)
+ * Los borradores (draft: true) ni siquiera se generan, así que tampoco aparecen.
+ */
+function builtHtml(pageUrl) {
+  const { pathname } = new URL(pageUrl);
+  const file = new URL(`.${pathname}${pathname.endsWith("/") ? "index.html" : ""}`, OUT_DIR);
+  return existsSync(file) ? readFileSync(file, "utf8") : "";
+}
+const isNoindex = (html) => /<meta name="robots" content="[^"]*noindex/i.test(html);
+const lastmodOf = (html) => html.match(/<meta property="og:updated_time" content="([^"]+)"/)?.[1];
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
-  // Dominio canónico (con www): es el que usa hoy el og:url del sitio.
-  site: "https://www.kodatech.dev",
+  // Dominio canónico (con www). kodatech.dev redirige con 308 a este dominio en Vercel.
+  site: SITE_URL,
   // Todas las URLs terminan en "/" (también lo fuerza Vercel con "trailingSlash": true en vercel.json).
   trailingSlash: "always",
   output: "static",
@@ -13,7 +33,16 @@ export default defineConfig({
     // /proyectos/ → dist/proyectos/index.html
     format: "directory",
   },
-  integrations: [react()],
+  integrations: [
+    react(),
+    sitemap({
+      filter: (page) => !isNoindex(builtHtml(page)),
+      serialize: (item) => {
+        const lastmod = lastmodOf(builtHtml(item.url));
+        return lastmod ? { ...item, lastmod } : item;
+      },
+    }),
+  ],
   server: {
     port: 8080,
   },

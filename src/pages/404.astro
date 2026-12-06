@@ -1,14 +1,37 @@
 ---
-// Versión básica (igual a la actual). En la fase 2 se completa: noindex y enlaces a la home y al blog.
 import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Página no encontrada | KodaTech" description="La página que buscas no existe o cambió de dirección.">
-  <div class="flex min-h-screen items-center justify-center bg-muted px-6">
-    <div class="text-center">
+<BaseLayout
+  type="page"
+  noindex
+  title="Página no encontrada | KodaTech"
+  description="La página que buscas no existe o cambió de dirección. Vuelve al inicio o visita el blog de KodaTech."
+>
+  <main class="flex min-h-screen items-center justify-center bg-muted px-6">
+    <div class="text-center max-w-md">
       <p class="mb-3 text-sm font-semibold tracking-widest uppercase text-accent">Error 404</p>
-      <h1 class="mb-6 text-4xl font-bold">Página no encontrada</h1>
-      <a href="/" class="text-primary underline hover:text-primary/90">Volver al inicio</a>
+      <h1 class="mb-4 text-4xl font-bold">Página no encontrada</h1>
+      <p class="mb-8 text-muted-foreground leading-relaxed">
+        La página que buscas no existe o cambió de dirección.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a
+          href="/"
+          class="inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold text-white bg-accent hover:bg-accent/90 shadow-md shadow-accent/25 transition-colors"
+        >
+          Volver al inicio
+        </a>
+        <a
+          href="/blog/"
+          class="inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold text-foreground border border-border bg-card hover:bg-white transition-colors"
+        >
+          Ir al blog
+        </a>
+      </div>
+      <p class="mt-8 text-sm text-muted-foreground">
+        También puedes ver nuestros <a href="/proyectos/" class="text-primary underline hover:text-primary/90">proyectos</a>{" "}o{" "}<a href="/#contact" class="text-primary underline hover:text-primary/90">escribirnos</a>.
+      </p>
     </div>
-  </div>
+  </main>
 </BaseLayout>

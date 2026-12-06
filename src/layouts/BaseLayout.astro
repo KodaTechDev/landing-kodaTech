@@ -1,18 +1,15 @@
 ---
 /**
  * Layout base de todas las páginas.
- * En la fase 2 el bloque de metadatos se sustituye por el componente SEO.
+ * Los metadatos SEO y el schema se generan en <SEO /> a partir de las props de cada página.
  */
 import "@/index.css";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import SEO, { type SEOProps } from "@/components/seo/SEO.astro";
 
-interface Props {
-  title: string;
-  description: string;
-}
+type Props = SEOProps;
 
-const { title, description } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const seo = Astro.props;
 ---
 
 <!doctype html>
@@ -23,18 +20,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <!-- Icono del sitio: archivos en /public/. Deben ser cuadrados; Google descarta los que no lo son. -->
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
     <meta name="author" content="KodaTech" />
     <meta name="theme-color" content="#0C2D5A" />
 
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical.href} />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@KodaTech" />
+    <SEO {...seo} />
 
     <!-- Activa las animaciones de entrada solo si hay JavaScript (sin JS, todo se ve). -->
     <script is:inline>document.documentElement.classList.add("js");</script>

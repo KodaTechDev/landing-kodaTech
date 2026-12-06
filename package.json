@@ -10,10 +10,13 @@
     "astro": "astro",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "indexnow": "node scripts/indexnow.mjs",
+    "schema:ejemplos": "node scripts/schema-ejemplos.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
+    "@astrojs/sitemap": "^3.7.7",
     "@hookform/resolvers": "^3.10.0",
     "@radix-ui/react-accordion": "^1.2.11",
     "@radix-ui/react-alert-dialog": "^1.1.14",

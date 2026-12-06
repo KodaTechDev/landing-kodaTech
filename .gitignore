@@ -27,3 +27,6 @@ dist-ssr
 
 # Astro
 .astro
+
+# IndexNow (estado local del script)
+.indexnow

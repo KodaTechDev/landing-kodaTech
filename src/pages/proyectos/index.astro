@@ -5,10 +5,20 @@ import Footer from "@/components/landing/Footer";
 import { ProjectCard } from "@/components/landing/ProjectCard";
 import { Reveal } from "@/components/Reveal";
 import { OWN_PROJECTS } from "@/data/projects";
-import { ArrowLeft } from "lucide-react";
+import Breadcrumbs from "@/components/seo/Breadcrumbs.astro";
+import type { Crumb } from "@/lib/seo/schema";
+
+// Las mismas migas alimentan el bloque visible y el schema BreadcrumbList.
+const breadcrumbs: Crumb[] = [
+  { name: "Inicio", path: "/" },
+  { name: "Proyectos", path: "/proyectos/" },
+];
 ---
 
 <BaseLayout
+  type="page"
+  breadcrumbs={breadcrumbs}
+  dateModified={new Date("2026-11-25")}
   title="Proyectos de software a medida | KodaTech"
   description="Proyectos de software a medida desarrollados por KodaTech: plataformas, catálogos digitales para WhatsApp y sistemas de gestión para empresas."
 >
@@ -17,13 +27,7 @@ import { ArrowLeft } from "lucide-react";
 
     <section class="pt-32 md:pt-40 pb-20 md:pb-28">
       <div class="container mx-auto px-6">
-        <a
-          href="/#projects"
-          class="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors mb-8"
-        >
-          <ArrowLeft size={16} />
-          Volver al inicio
-        </a>
+        <Breadcrumbs items={breadcrumbs} class="mb-8" />
 
         <Reveal y={20} duration={0.7} className="max-w-2xl mb-16">
           <span class="text-[0.8125rem] font-semibold tracking-widest uppercase text-koda-cyan">

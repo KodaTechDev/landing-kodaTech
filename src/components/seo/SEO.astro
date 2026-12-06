@@ -1,0 +1,76 @@
+---
+/**
+ * Metadatos SEO de cada página (equivale a la caja de Rank Math en cada entrada):
+ * title, meta description, canonical, robots, Open Graph, Twitter Card y schema JSON-LD.
+ *
+ * Se usa desde BaseLayout; las páginas pasan sus valores al layout.
+ */
+import { SITE, absoluteUrl } from "@/data/site";
+import { buildPageGraph, toJsonLd, type PageGraphInput, type SchemaImage } from "@/lib/seo/schema";
+
+export interface SEOProps extends Omit<PageGraphInput, "path"> {
+  /** Canonical personalizado (ruta o URL absoluta). Por defecto, la URL de la página. */
+  canonical?: string;
+  /** true = <meta name="robots" content="noindex, follow">. La página también sale del sitemap. */
+  noindex?: boolean;
+  /** true = nofollow. */
+  nofollow?: boolean;
+  /** Imagen para redes sociales. Por defecto, la imagen de KodaTech. Requiere alt. */
+  image?: SchemaImage & { alt: string };
+}
+
+type Props = SEOProps;
+
+const props = Astro.props;
+const path = Astro.url.pathname;
+const canonical = props.canonical ? absoluteUrl(props.canonical) : absoluteUrl(path);
+const robots = [
+  props.noindex ? "noindex" : "index",
+  props.nofollow ? "nofollow" : "follow",
+  ...(props.noindex ? [] : ["max-snippet:-1", "max-image-preview:large", "max-video-preview:-1"]),
+].join(", ");
+
+const image = props.image ?? SITE.defaultImage;
+const imageUrl = absoluteUrl(image.src);
+const isArticle = props.type === "article";
+const published = props.article?.datePublished ?? props.datePublished;
+const modified = props.article?.dateModified ?? props.dateModified ?? published;
+
+const graph = buildPageGraph({ ...props, path, image });
+---
+
+<title>{props.title}</title>
+<meta name="description" content={props.description} />
+{/* Las páginas noindex (p. ej. el 404) no llevan canonical, og:url ni schema. */}
+{!props.noindex && <link rel="canonical" href={canonical} />}
+<meta name="robots" content={robots} />
+
+<!-- Open Graph -->
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:type" content={isArticle ? "article" : "website"} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={props.title} />
+<meta property="og:description" content={props.description} />
+{!props.noindex && <meta property="og:url" content={canonical} />}
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:secure_url" content={imageUrl} />
+{image.width && <meta property="og:image:width" content={String(image.width)} />}
+{image.height && <meta property="og:image:height" content={String(image.height)} />}
+<meta property="og:image:alt" content={image.alt} />
+{modified && <meta property="og:updated_time" content={modified.toISOString()} />}
+{isArticle && published && <meta property="article:published_time" content={published.toISOString()} />}
+{isArticle && modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+{isArticle && props.article?.section && <meta property="article:section" content={props.article.section} />}
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content={SITE.twitterHandle} />
+<meta name="twitter:title" content={props.title} />
+<meta name="twitter:description" content={props.description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={image.alt} />
+{isArticle && props.article && <meta name="twitter:label1" content="Escrito por" />}
+{isArticle && props.article && <meta name="twitter:data1" content={props.article.author.name} />}
+
+<!-- Schema JSON-LD -->
+{!props.noindex && <script type="application/ld+json" set:html={toJsonLd(graph)} />}
