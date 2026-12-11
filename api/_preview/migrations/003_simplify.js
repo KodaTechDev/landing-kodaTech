@@ -1,9 +1,9 @@
-// Migración 003_simplify. El SQL vive aquí para que viaje dentro de la función de Vercel.
+// Migración 003_simplify. SQL de Postgres; vive aquí para que viaje dentro de la función de Vercel.
 export default `
 -- Tasa automática, tasa congelada por venta y preguntas de descubrimiento con respuestas rápidas.
 
 ALTER TABLE companies ADD COLUMN exchange_mode TEXT NOT NULL DEFAULT 'auto' CHECK (exchange_mode IN ('auto', 'manual'));
-ALTER TABLE sales ADD COLUMN exchange_rate REAL;
+ALTER TABLE sales ADD COLUMN exchange_rate DOUBLE PRECISION;
 
 -- options: JSON [{ "label": "...", "module": "clave opcional que se recomienda activar" }]
 ALTER TABLE discovery_questions ADD COLUMN options TEXT NOT NULL DEFAULT '[]';

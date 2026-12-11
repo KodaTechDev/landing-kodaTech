@@ -1,3 +1,4 @@
+import { one, insertMany } from './db.js';
 // Datos de ejemplo por sector. Cada empresa nueva arranca con un negocio ficticio
 // completo para que la demo funcione de inmediato, sin depender de un cliente real.
 
@@ -141,64 +142,54 @@ export function stamp(d = new Date()) {
 }
 const day = (d) => stamp(d).slice(0, 10);
 
-/** Inserta el negocio de ejemplo completo para una empresa recién creada. */
-export function seedCompanyData(db, companyId, sectorKey, { firstName = 'Dueño' } = {}) {
+
+const SLUG = (n) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, '.').replace(/^\.|\.$/g, '');
+
+/** Inserta el negocio de ejemplo completo para una empresa recién creada (dentro de su transacción). */
+export async function seedCompanyData(companyId, sectorKey, { firstName = 'Dueño' } = {}) {
   const key = CATALOGS[sectorKey] ? sectorKey : 'general';
   const rand = rng(companyId * 9973);
   const now = new Date();
 
-  const insBranch = db.prepare('INSERT INTO branches (company_id, name, kind) VALUES (?, ?, ?)');
-  BRANCHES[key].forEach(([n, k]) => insBranch.run(companyId, n, k));
+  await insertMany('branches', ['company_id', 'name', 'kind'], BRANCHES[key].map(([n, k]) => [companyId, n, k]), { ids: false });
+  await insertMany('users', ['company_id', 'name', 'role'], USERS.map(([n, r], i) => [companyId, i === 0 ? firstName : n, r]), { ids: false });
 
-  const insUser = db.prepare('INSERT INTO users (company_id, name, role) VALUES (?, ?, ?)');
-  USERS.forEach(([n, r], i) => insUser.run(companyId, i === 0 ? firstName : n, r));
-
-  const insSupplier = db.prepare('INSERT INTO suppliers (company_id, name, contact, phone, email) VALUES (?, ?, ?, ?, ?)');
-  const supplierIds = SUPPLIERS[key].map(([n, c, p]) =>
-    insSupplier.run(companyId, n, c, p, `${n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, '.').replace(/^\.|\.$/g, '')}@correo.com`).lastInsertRowid);
+  const supplierIds = await insertMany('suppliers', ['company_id', 'name', 'contact', 'phone', 'email'],
+    SUPPLIERS[key].map(([n, c, p]) => [companyId, n, c, p, `${SLUG(n)}@correo.com`]));
 
   const created = stamp(new Date(now.getTime() - 40 * 864e5));
-  const insCustomer = db.prepare(`INSERT INTO customers (company_id, name, phone, notes, credit_limit, price_list, is_contractor, created_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)`);
-  const customerIds = CUSTOMERS[key].map(([n, p, notes, lim, pl, c]) =>
-    insCustomer.run(companyId, n, p, notes, lim, pl, c, created).lastInsertRowid);
+  const customerIds = await insertMany('customers', ['company_id', 'name', 'phone', 'notes', 'credit_limit', 'price_list', 'is_contractor', 'created_at'],
+    CUSTOMERS[key].map(([n, p, notes, lim, pl, c]) => [companyId, n, p, notes, lim, pl, c, created]));
 
-  const insProduct = db.prepare(`INSERT INTO products
-    (company_id, sku, name, category, unit, cost, price, wholesale_price, stock, min_stock, lot, expiry, location, requires_rx)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
-  const products = CATALOGS[key].map(([sku, name, cat, unit, cost, price, stock, min, x]) => {
-    const expiry = x.expiryDays ? day(new Date(now.getTime() + x.expiryDays * 864e5)) : null;
-    const id = insProduct.run(companyId, sku, name, cat, unit, cost, price, +(price * 0.88).toFixed(2),
-      stock, min, x.lot || null, expiry, x.location || null, x.rx || 0).lastInsertRowid;
-    return { id, cost, price, unit };
-  });
+  const catalogRows = CATALOGS[key];
+  const productIds = await insertMany('products',
+    ['company_id', 'sku', 'name', 'category', 'unit', 'cost', 'price', 'wholesale_price', 'stock', 'min_stock', 'lot', 'expiry', 'location', 'requires_rx'],
+    catalogRows.map(([sku, name, cat, unit, cost, price, stock, min, x]) => [companyId, sku, name, cat, unit, cost, price, +(price * 0.88).toFixed(2),
+      stock, min, x.lot || null, x.expiryDays ? day(new Date(now.getTime() + x.expiryDays * 864e5)) : null, x.location || null, x.rx || 0]));
+  const products = catalogRows.map(([, , , unit, cost, price, stock, min], i) => ({ id: productIds[i], cost, price, unit, stock, min }));
 
   // Una compra ya recibida (historial) y una orden pendiente lista para la demo.
-  const insPurchase = db.prepare(`INSERT INTO purchases (company_id, supplier_id, status, total, created_at, received_at, invoice_number, invoice_date)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)`);
   const invoiceNo = () => String(4800 + Math.floor(rand() * 9000)).padStart(6, '0');
-  const insPItem = db.prepare('INSERT INTO purchase_items (purchase_id, product_id, qty, cost) VALUES (?, ?, ?, ?)');
   const pastLines = products.slice(0, 4).map((p) => ({ p, qty: 20 }));
-  const pastTotal = pastLines.reduce((t, l) => t + l.qty * l.p.cost, 0);
   const pastDate = stamp(new Date(now.getTime() - 12 * 864e5));
-  const pastId = insPurchase.run(companyId, supplierIds[0], 'recibida', pastTotal, pastDate, pastDate, invoiceNo(), pastDate.slice(0, 10)).lastInsertRowid;
-  pastLines.forEach((l) => insPItem.run(pastId, l.p.id, l.qty, l.p.cost));
-
-  const lowStock = db.prepare('SELECT id, cost, min_stock FROM products WHERE company_id = ? AND stock <= min_stock').all(companyId);
-  const pending = (lowStock.length ? lowStock : products.slice(0, 2)).slice(0, 3);
-  const pendingLines = pending.map((p) => ({ id: p.id, cost: p.cost, qty: Math.max(10, Math.ceil((p.min_stock || 10) * 1.5)) }));
-  const pendingId = insPurchase.run(companyId, supplierIds[supplierIds.length - 1], 'ordenada',
-    pendingLines.reduce((t, l) => t + l.qty * l.cost, 0), stamp(new Date(now.getTime() - 864e5)), null, invoiceNo(), day(new Date(now.getTime() - 864e5))).lastInsertRowid;
-  pendingLines.forEach((l) => insPItem.run(pendingId, l.id, l.qty, l.cost));
+  const low = products.filter((p) => p.stock <= p.min);
+  const pending = (low.length ? low : products.slice(0, 2)).slice(0, 3);
+  const pendingLines = pending.map((p) => ({ p, qty: Math.max(10, Math.ceil((p.min || 10) * 1.5)) }));
+  const yesterday = new Date(now.getTime() - 864e5);
+  const [pastId, pendingId] = await insertMany('purchases',
+    ['company_id', 'supplier_id', 'status', 'total', 'created_at', 'received_at', 'invoice_number', 'invoice_date'], [
+      [companyId, supplierIds[0], 'recibida', pastLines.reduce((t, l) => t + l.qty * l.p.cost, 0), pastDate, pastDate, invoiceNo(), pastDate.slice(0, 10)],
+      [companyId, supplierIds[supplierIds.length - 1], 'ordenada', pendingLines.reduce((t, l) => t + l.qty * l.p.cost, 0), stamp(yesterday), null, invoiceNo(), day(yesterday)],
+    ]);
+  await insertMany('purchase_items', ['purchase_id', 'product_id', 'qty', 'cost'], [
+    ...pastLines.map((l) => [pastId, l.p.id, l.qty, l.p.cost]),
+    ...pendingLines.map((l) => [pendingId, l.p.id, l.qty, l.p.cost]),
+  ], { ids: false });
 
   // Ventas de los últimos 14 días, para que los reportes tengan historia.
-  const company = db.prepare('SELECT tax_rate, payment_methods FROM companies WHERE id = ?').get(companyId);
+  const company = await one('SELECT tax_rate, payment_methods FROM companies WHERE id = ?', [companyId]);
   const methods = JSON.parse(company.payment_methods).filter((m) => m !== 'Crédito');
-  const insSale = db.prepare(`INSERT INTO sales (company_id, customer_id, kind, status, subtotal, discount, tax, total, paid_amount,
-    payment_method, on_credit, due_date, created_at) VALUES (?, ?, 'venta', 'confirmada', ?, 0, ?, ?, ?, ?, ?, ?, ?)`);
-  const insSItem = db.prepare('INSERT INTO sale_items (sale_id, product_id, qty, price, cost) VALUES (?, ?, ?, ?, ?)');
-  const insPay = db.prepare('INSERT INTO payments (company_id, sale_id, amount, method, created_at) VALUES (?, ?, ?, ?, ?)');
-
+  const sales = [];
   for (let d = 14; d >= 1; d--) {
     const weekday = new Date(now.getTime() - d * 864e5).getDay();
     const count = 3 + Math.floor(rand() * 5) + (weekday === 6 ? 3 : 0) - (weekday === 0 ? 2 : 0);
@@ -218,10 +209,15 @@ export function seedCompanyData(db, companyId, sectorKey, { firstName = 'Dueño'
       const customer = onCredit ? customerIds[0] : (rand() < 0.35 ? customerIds[Math.floor(rand() * customerIds.length)] : null);
       const method = onCredit ? 'Crédito' : methods[Math.floor(rand() * methods.length)];
       const due = onCredit ? day(new Date(at.getTime() + 15 * 864e5)) : null;
-      const sid = insSale.run(companyId, customer, +subtotal.toFixed(2), +tax.toFixed(2), total,
-        onCredit ? 0 : total, method, onCredit ? 1 : 0, due, stamp(at)).lastInsertRowid;
-      lines.forEach((l) => insSItem.run(sid, l.p.id, l.qty, l.p.price, l.p.cost));
-      if (!onCredit) insPay.run(companyId, sid, total, method, stamp(at));
+      sales.push({ lines, method, onCredit, at: stamp(at),
+        row: [companyId, customer, 'venta', 'confirmada', +subtotal.toFixed(2), 0, +tax.toFixed(2), total, onCredit ? 0 : total, method, onCredit ? 1 : 0, due, stamp(at)] });
     }
   }
+  const saleIds = await insertMany('sales',
+    ['company_id', 'customer_id', 'kind', 'status', 'subtotal', 'discount', 'tax', 'total', 'paid_amount', 'payment_method', 'on_credit', 'due_date', 'created_at'],
+    sales.map((s) => s.row));
+  await insertMany('sale_items', ['sale_id', 'product_id', 'qty', 'price', 'cost'],
+    sales.flatMap((s, i) => s.lines.map((l) => [saleIds[i], l.p.id, l.qty, l.p.price, l.p.cost])), { ids: false });
+  await insertMany('payments', ['company_id', 'sale_id', 'amount', 'method', 'created_at'],
+    sales.flatMap((s, i) => (s.onCredit ? [] : [[companyId, saleIds[i], s.row[7], s.method, s.at]])), { ids: false });
 }
