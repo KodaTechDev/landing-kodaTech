@@ -1,0 +1,62 @@
+---
+/**
+ * Layout base de todas las páginas.
+ * Los metadatos SEO y el schema se generan en <SEO /> a partir de las props de cada página.
+ */
+import "@/index.css";
+import { Font } from "astro:assets";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import CookieBanner from "@/components/CookieBanner.astro";
+import { SHOW_COOKIE_CONSENT } from "@/lib/analytics";
+import SEO, { type SEOProps } from "@/components/seo/SEO.astro";
+
+type Props = SEOProps;
+
+const seo = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Icono del sitio: archivos en /public/. Deben ser cuadrados; Google descarta los que no lo son. -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico" />
+    <meta name="author" content="KodaTech" />
+    <meta name="theme-color" content="#0C2D5A" />
+
+    <!-- Fuentes propias (astro.config.mjs → fonts): @font-face con display: swap + precarga del woff2. -->
+    <Font cssVariable="--font-sora" preload />
+    <Font cssVariable="--font-outfit" preload />
+
+    <SEO {...seo} />
+    <link rel="alternate" type="application/rss+xml" title="Blog de KodaTech" href="/blog/rss.xml" />
+
+    <!-- Activa las animaciones de entrada solo si hay JavaScript (sin JS, todo se ve). -->
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </head>
+
+  <body>
+    <slot />
+    <WhatsAppButton />
+    {SHOW_COOKIE_CONSENT && <CookieBanner />}
+
+    <!-- Animaciones de entrada (<Reveal>): ~400 bytes, sin React. -->
+    <script is:inline>
+      (function () {
+        var els = document.querySelectorAll("[data-reveal]");
+        var show = function (el) { el.classList.add("is-revealed"); };
+        if (!("IntersectionObserver" in window)) { els.forEach(show); return; }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+          });
+        });
+        els.forEach(function (el) {
+          if (el.getAttribute("data-reveal") === "load") show(el); else io.observe(el);
+        });
+      })();
+    </script>
+  </body>
+</html>

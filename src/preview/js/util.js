@@ -1,4 +1,8 @@
 // Utilidades compartidas: API, formato, íconos, modales y avisos.
+import logo from '../../assets/marca/kodatech-banner.png?url';
+
+/** Logo de KodaTech, el mismo archivo que usa el landing. */
+export const LOGO = logo;
 
 export async function api(path, { method = 'GET', body } = {}) {
   const res = await fetch(`/api/preview${path}`, {

@@ -1,4 +1,4 @@
-import { esc } from '../util.js';
+import { esc, LOGO } from '../util.js';
 
 /** Los cinco pasos del recorrido, de la compra al reporte. */
 export const STEPS = [
@@ -13,7 +13,7 @@ export function topbar(active) {
   const link = (href, label, key) => `<a href="${href}" ${active === key ? 'aria-current="page"' : ''}>${label}</a>`;
   return `<header class="topbar"><div class="topbar-inner">
     <a class="brandmark" href="#/" aria-label="Koda, página de prueba">
-      <img src="/kodatech-banner.png" alt="KodaTech" /><span class="product">Preview</span>
+      <img src="${LOGO}" alt="KodaTech" /><span class="product">Preview</span>
     </a>
     <nav class="topnav" aria-label="Principal">
       ${link('#/', 'Mis páginas', 'home')}

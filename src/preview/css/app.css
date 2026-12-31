@@ -22,8 +22,8 @@
   --bad: #C2372E;
   --brand: var(--navy);
 
-  --display: 'Sora', system-ui, sans-serif;
-  --body: 'Outfit', system-ui, sans-serif;
+  --display: var(--font-sora), system-ui, sans-serif;
+  --body: var(--font-outfit), system-ui, sans-serif;
 
   --r-sm: 6px;
   --r-md: 10px;

@@ -1,9 +1,17 @@
 import type { Config } from "tailwindcss";
 import tailwindcssAnimate from "tailwindcss-animate";
+import tailwindcssTypography from "@tailwindcss/typography";
 
 export default {
   darkMode: ["class"],
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  // Solo los archivos que llegan a la web. De src/components/ui/ (kit shadcn) se escanean solo los
+  // componentes en uso: los demás añadían ~40 KB de CSS sin usar. Si usas otro, añádelo a la lista.
+  content: [
+    "./src/{pages,layouts,content,data,lib,scripts}/**/*.{astro,html,md,mdx,ts,tsx}",
+    "./src/components/{landing,content,seo}/**/*.{astro,ts,tsx}",
+    "./src/components/*.{astro,tsx}",
+    "./src/components/ui/{button,input,label,textarea,toast,toaster}.tsx",
+  ],
   prefix: "",
   theme: {
     container: {
@@ -14,8 +22,9 @@ export default {
       },
     },
     fontFamily: {
-      display: ['"Sora"', 'sans-serif'],
-      body: ['"Outfit"', 'sans-serif'],
+      // Variables definidas por la API de fuentes de Astro (astro.config.mjs → fonts).
+      display: ["var(--font-sora)"],
+      body: ["var(--font-outfit)"],
     },
     extend: {
       colors: {
@@ -93,5 +102,5 @@ export default {
       },
     },
   },
-  plugins: [tailwindcssAnimate],
+  plugins: [tailwindcssAnimate, tailwindcssTypography],
 } satisfies Config;

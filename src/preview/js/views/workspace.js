@@ -1,4 +1,4 @@
-import { api, esc, icon, initials, toast, dec, date } from '../util.js';
+import { api, esc, icon, initials, toast, dec, date, LOGO } from '../util.js';
 import { state } from '../app.js';
 import { STEPS } from './shared.js';
 import * as mod from './modules.js';
@@ -139,7 +139,7 @@ export async function renderWorkspace(root, id, view) {
           <a href="#/e/${id}/configuracion" ${view === 'configuracion' ? 'aria-current="page"' : ''}>${icon('configuracion')}Personalizar</a>
         </div>
       </section>
-      <footer><a class="by" href="#/"><img src="/kodatech-banner.png" alt="KodaTech" /> Volver a mis páginas</a></footer>`;
+      <footer><a class="by" href="#/"><img src="${LOGO}" alt="KodaTech" /> Volver a mis páginas</a></footer>`;
 
     root.querySelector('#guide-close').addEventListener('click', () => toggleGuide(false));
     root.querySelector('#reset')?.addEventListener('click', async () => {

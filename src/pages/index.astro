@@ -1,0 +1,39 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/landing/SiteHeader.astro";
+import Hero from "@/components/landing/Hero";
+import TrustBar from "@/components/landing/TrustBar";
+import Problem from "@/components/landing/Problem";
+import Solutions from "@/components/landing/Solutions";
+import ValueProp from "@/components/landing/ValueProp";
+import Process from "@/components/landing/Process";
+import Story from "@/components/landing/Story";
+import Projects from "@/components/landing/Projects";
+import Contact from "@/components/landing/Contact";
+import ContactForm from "@/components/landing/ContactForm";
+import Footer from "@/components/landing/Footer";
+---
+
+<BaseLayout
+  type="home"
+  title="Desarrollo de software a medida y automatización | KodaTech"
+  description="Automatizamos WhatsApp, procesos e inventario, y creamos agentes de IA, tiendas online y apps a medida para empresas de Latinoamérica y España."
+  dateModified={new Date("2026-11-25")}
+>
+  <div class="min-h-screen bg-background">
+    <!-- Única isla de React: el formulario (se carga al acercarse a la sección). El menú usa un script pequeño. -->
+    <SiteHeader />
+    <Hero />
+    <TrustBar />
+    <Problem />
+    <Solutions />
+    <ValueProp />
+    <Process />
+    <Story />
+    <Projects />
+    <Contact>
+      <ContactForm slot="form" client:visible={{ rootMargin: "400px" }} />
+    </Contact>
+    <Footer />
+  </div>
+</BaseLayout>

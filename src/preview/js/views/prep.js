@@ -1,5 +1,5 @@
 // Vistas de personalización: descubrimiento, configuración y propuesta.
-import { api, esc, icon, toast, attempt, modal, options, date, dec } from '../util.js';
+import { api, esc, icon, toast, attempt, modal, options, date, dec, LOGO } from '../util.js';
 
 const base = (ctx) => `/companies/${ctx.company.id}`;
 const ALL_METHODS = ['Efectivo', 'Tarjeta de débito', 'Tarjeta de crédito', 'Transferencia', 'Pago móvil', 'Zelle'];
@@ -257,7 +257,7 @@ export async function propuesta(el, ctx) {
         <h1 style="font-size:2rem;margin-top:6px">Sistema de gestión para ${esc(c.name)}</h1>
         <p class="muted" style="margin-top:6px">${esc(sector.name)}${c.city ? ` en ${esc(c.city)}` : ''}. ${c.contact_name ? `Preparado para ${esc(c.contact_name)}.` : ''}</p>
       </div>
-      <img src="/kodatech-banner.png" alt="KodaTech" />
+      <img src="${LOGO}" alt="KodaTech" />
     </header>
 
     ${answers.length ? `<section><h2>Lo que entendimos de su operación</h2>

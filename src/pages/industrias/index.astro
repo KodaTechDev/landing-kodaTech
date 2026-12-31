@@ -1,0 +1,19 @@
+---
+/** /industrias/ — índice de industrias. */
+import CollectionIndex from "@/components/content/CollectionIndex.astro";
+import { getVisible, urls } from "@/lib/content";
+
+const items = (await getVisible("industrias"))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((s) => ({ title: s.data.title, description: s.data.description, url: urls.industry(s.id), draft: s.data.draft }));
+---
+
+<CollectionIndex
+  path="/industrias/"
+  name="Industrias"
+  title="Software a medida por industria"
+  seoTitle="Software a medida por industria | KodaTech"
+  description="Soluciones de software y automatización adaptadas a la operación de cada industria."
+  items={items}
+  emptyText="Estamos preparando las páginas por industria."
+/>

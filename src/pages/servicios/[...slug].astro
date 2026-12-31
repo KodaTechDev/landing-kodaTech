@@ -1,0 +1,43 @@
+---
+/**
+ * Páginas de servicio: /servicios/[slug]/ y subpáginas /servicios/[slug]/[subslug]/.
+ *   src/content/servicios/automatizacion-whatsapp.md            → /servicios/automatizacion-whatsapp/
+ *   src/content/servicios/automatizacion-whatsapp/catalogo.md   → /servicios/automatizacion-whatsapp/catalogo/
+ */
+import { getVisible, urls } from "@/lib/content";
+import ServiceTemplate from "@/components/content/ServiceTemplate.astro";
+import type { Crumb } from "@/lib/seo/schema";
+
+export async function getStaticPaths() {
+  const services = await getVisible("servicios");
+  const byId = new Map(services.map((s) => [s.id, s]));
+
+  return services.map((entry) => {
+    const parts = entry.id.split("/");
+    if (parts.length > 2) {
+      throw new Error(`[contenido] servicios/${entry.id}: solo se admite un nivel de subpáginas (/servicios/[slug]/[subslug]/).`);
+    }
+    const parent = parts.length === 2 ? byId.get(parts[0]) : undefined;
+    if (parts.length === 2 && !parent) {
+      throw new Error(`[contenido] servicios/${entry.id}: falta la página padre src/content/servicios/${parts[0]}.md (o es un borrador).`);
+    }
+
+    const breadcrumbs: Crumb[] = [
+      { name: "Inicio", path: "/" },
+      { name: "Servicios", path: "/servicios/" },
+      ...(parent ? [{ name: parent.data.title, path: urls.service(parent.id) }] : []),
+      { name: entry.data.title, path: urls.service(entry.id) },
+    ];
+    const children = services
+      .filter((s) => s.id.startsWith(`${entry.id}/`))
+      .sort((a, b) => a.data.order - b.data.order)
+      .map((s) => ({ title: s.data.title, description: s.data.description, url: urls.service(s.id) }));
+
+    return { params: { slug: entry.id }, props: { entry, breadcrumbs, children } };
+  });
+}
+
+const { entry, breadcrumbs, children } = Astro.props;
+---
+
+<ServiceTemplate entry={entry} kind="service" breadcrumbs={breadcrumbs} children={children} />

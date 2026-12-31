@@ -1,0 +1,19 @@
+---
+/** /herramientas/ — índice de herramientas. */
+import CollectionIndex from "@/components/content/CollectionIndex.astro";
+import { getVisible, urls } from "@/lib/content";
+
+const items = (await getVisible("herramientas"))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((s) => ({ title: s.data.title, description: s.data.description, url: urls.tool(s.id), draft: s.data.draft }));
+---
+
+<CollectionIndex
+  path="/herramientas/"
+  name="Herramientas"
+  title="Herramientas gratuitas para automatizar tu negocio"
+  seoTitle="Herramientas gratuitas para empresas | KodaTech"
+  description="Calculadoras, plantillas y guías de KodaTech para planificar la automatización y el software de tu empresa."
+  items={items}
+  emptyText="Muy pronto publicaremos las primeras herramientas."
+/>

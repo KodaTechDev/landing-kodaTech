@@ -1,0 +1,9 @@
+---
+/** /blog/ — primera página del índice del blog. */
+import BlogIndex from "@/components/content/BlogIndex.astro";
+import { getBlogPages } from "@/lib/blog";
+
+const [first] = await getBlogPages();
+---
+
+<BlogIndex {...first} />

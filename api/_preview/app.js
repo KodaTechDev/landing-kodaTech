@@ -1,4 +1,4 @@
-// API de Preview Koda. La usan la función de Vercel (api/preview.js) y el servidor de desarrollo de Vite.
+// API de Preview Koda. La usan la función de Vercel (api/preview.js) y el servidor de desarrollo (astro.config.mjs).
 import express from 'express';
 import { basicAuth } from './auth.js';
 import { seedDemo } from './seed.js';

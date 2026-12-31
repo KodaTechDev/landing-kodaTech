@@ -24,4 +24,15 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
+
+# Astro
+.astro
+
+# IndexNow (estado local del script)
+.indexnow
+
+# Preview Koda (datos locales)
 .data
+
+# Builds temporales de npm run seo-check
+.seo-check

@@ -1,0 +1,19 @@
+---
+/** Herramientas (calculadoras, plantillas, guías interactivas…): /herramientas/[slug]/ */
+import { getVisible, urls } from "@/lib/content";
+import ServiceTemplate from "@/components/content/ServiceTemplate.astro";
+
+export async function getStaticPaths() {
+  const entries = await getVisible("herramientas");
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const breadcrumbs = [
+  { name: "Inicio", path: "/" },
+  { name: "Herramientas", path: "/herramientas/" },
+  { name: entry.data.title, path: urls.tool(entry.id) },
+];
+---
+
+<ServiceTemplate entry={entry} kind="tool" breadcrumbs={breadcrumbs} />

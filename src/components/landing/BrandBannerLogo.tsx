@@ -1,18 +1,17 @@
 import { cn } from "@/lib/utils";
+import { Picture, type PictureData } from "@/components/Picture";
 
 /**
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- * BANNER / WORDMARK — edita aquí la ruta manualmente
- *
- * 1) Pon tu archivo en la carpeta:  landing-kodaTech/public/
- * 2) Cambia la constante de abajo (ej. "/kodatech-banner.png" → "/mi-banner.png")
- *
- * Favicon (pestaña del navegador): edita en  index.html  →  <link rel="icon" href="..." />
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * BANNER / WORDMARK
+ * El archivo está en src/assets/marca/kodatech-banner.png. Para cambiarlo, reemplaza ese archivo
+ * (o cambia la importación en src/lib/landing-images.ts). Astro genera AVIF/WebP en el build.
  */
-export const KODATECH_BANNER_SRC = "/kodatech-banner.png";
 
 type Props = {
+  /** Logo optimizado (BANNER de src/lib/landing-images.ts). */
+  picture: PictureData;
+  /** "eager" en la barra de navegación (visible al cargar); "lazy" en el pie. */
+  loading?: "lazy" | "eager";
   className?: string;
   heightClass?: string;
   chip?: "md" | "sm";
@@ -24,6 +23,8 @@ type Props = {
 };
 
 export function BrandBannerLogo({
+  picture,
+  loading = "lazy",
   className,
   heightClass = "h-8 sm:h-10",
   chip = "md",
@@ -32,12 +33,10 @@ export function BrandBannerLogo({
   const pad = chip === "sm" ? "px-2 py-1" : "px-2.5 py-1";
 
   const img = (
-    <img
-      src={KODATECH_BANNER_SRC}
+    <Picture
+      picture={picture}
       alt="KodaTech"
-      width={240}
-      height={44}
-      decoding="async"
+      loading={loading}
       className={cn(
         "w-auto max-w-[min(240px,62vw)] object-contain object-left",
         heightClass

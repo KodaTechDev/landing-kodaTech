@@ -1,0 +1,50 @@
+# Avisa a IndexNow (Bing, Yandex, Seznam, Naver…) después de cada deploy de producción en Vercel.
+# Vercel publica en GitHub un "deployment status"; cuando el de Production termina bien,
+# se lee el sitemap publicado y se envían solo las URLs nuevas o con <lastmod> distinto.
+# El estado anterior (URL → lastmod) se guarda en la caché de Actions.
+name: IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Enviar todas las URLs del sitemap (no solo las cambiadas)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Restaurar estado anterior
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow/state.json
+          key: indexnow-state-${{ github.run_id }}
+          restore-keys: indexnow-state-
+
+      - name: Enviar URLs a IndexNow
+        run: node scripts/indexnow.mjs --state .indexnow/state.json ${{ inputs.all && '--all' || '' }}
+
+      - name: Guardar estado
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow/state.json
+          key: indexnow-state-${{ github.run_id }}

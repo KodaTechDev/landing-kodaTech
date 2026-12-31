@@ -5,13 +5,13 @@ Página de prueba donde un negocio crea su sistema de ejemplo y lo recorre: vend
 ## Dónde está cada cosa
 
 ```
-preview/index.html     entrada de la página (segunda página del build de Vite)
+src/pages/preview/     página de Astro que carga la interfaz (sin el layout del landing)
 src/preview/           interfaz: JS sin framework y su propio CSS, aislado del landing
 api/preview.js         función de Vercel; vercel.json le envía /api/preview/*
 api/_preview/          API (Express), reglas de negocio, datos de ejemplo y migraciones de Postgres
 ```
 
-En local, `npm run dev` levanta todo junto: el landing en `/` y Preview Koda en `/preview/`, con la API montada en el mismo servidor de Vite. Necesita `DATABASE_URL` en `.env.local` (ignorado por git).
+En local, `npm run dev` levanta todo junto: el landing en `/` y Preview Koda en `/preview/`, con la API montada en el mismo servidor (`astro.config.mjs`). `npm run preview` (Astro) sirve solo la página, sin la API. Necesita `DATABASE_URL` en `.env.local` (ignorado por git).
 
 ## Base de datos
 

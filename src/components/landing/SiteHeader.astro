@@ -1,0 +1,14 @@
+---
+/**
+ * Barra de navegación de todas las páginas: HTML desde el servidor + un script pequeño
+ * (src/scripts/navbar.ts) en lugar de React.
+ */
+import Navbar from "@/components/landing/Navbar";
+import { BANNER } from "@/lib/landing-images";
+---
+
+<Navbar pathname={Astro.url.pathname} logo={BANNER} />
+
+<script>
+  import "@/scripts/navbar";
+</script>

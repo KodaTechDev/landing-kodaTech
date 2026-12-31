@@ -1,7 +1,17 @@
 {
-    "rewrites": [
-        { "source": "/api/preview/(.*)", "destination": "/api/preview?path=$1" },
-        { "source": "/preview", "destination": "/preview/index.html" },
-        { "source": "/api/(.*)", "destination": "/api/$1" }
-    ]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/projects", "destination": "/proyectos/", "statusCode": 301 },
+    { "source": "/projects/", "destination": "/proyectos/", "statusCode": 301 },
+
+    { "source": "/:path((?!api(?:/|$))[^.]*[^./])", "destination": "/:path/", "statusCode": 301 }
+  ],
+  "rewrites": [
+    { "source": "/api/preview/(.*)", "destination": "/api/preview?path=$1" },
+    { "source": "/api/(.*)", "destination": "/api/$1" }
+  ]
 }
