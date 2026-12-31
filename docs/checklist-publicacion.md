@@ -5,6 +5,7 @@
 - [ ] `npm test` y `npm run build` terminan sin errores.
 - [ ] `npm run seo-check` no marca problemas en las páginas publicadas.
 - [ ] Vercel → Environment Variables: `PUBLIC_GA_ID` (solo Production). `RESEND_API_KEY` y `DATABASE_URL` ya deben existir en Production.
+- [ ] Opcional: `DATABASE_URL` también en Preview para probar `/preview/` ahí. Mejor una rama de Neon que la base de producción. Sin ella, la página muestra un aviso de conexión.
 - [ ] En el preview de Vercel: home en móvil y escritorio, menú, `/proyectos/`, `/preview/`, aviso de cookies.
 - [ ] URLs de LinkedIn e Instagram en `src/data/site.ts`, y LinkedIn del autor en `src/content/autores/asdrubal-asencio.md`.
 - [ ] Schema probado en https://search.google.com/test/rich-results (ver abajo).
