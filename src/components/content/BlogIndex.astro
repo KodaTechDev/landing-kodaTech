@@ -26,14 +26,15 @@ const breadcrumbs: Crumb[] = [
   { name: "Blog", path: "/blog/" },
   ...(current > 1 ? [{ name: `Página ${current}`, path }] : []),
 ];
-const suffix = current > 1 ? ` (página ${current})` : "";
+// El título de las páginas 2, 3… es más corto para no pasar de 60 caracteres.
+const seoName = current > 1 ? `Blog de software a medida: página ${current}` : "Blog de software a medida y automatización";
 const lastmod = posts.map((p) => p.data.updatedDate ?? p.data.pubDate).sort((a, b) => b.valueOf() - a.valueOf())[0];
 ---
 
 <PageLayout
   type="blog"
   noindex={empty}
-  title={`Blog de software a medida y automatización${suffix} | KodaTech`}
+  title={`${seoName} | KodaTech`}
   description="Guías y casos prácticos sobre desarrollo de software a medida, automatización de procesos, WhatsApp y agentes de IA para empresas."
   breadcrumbs={breadcrumbs}
   dateModified={lastmod}
@@ -54,7 +55,7 @@ const lastmod = posts.map((p) => p.data.updatedDate ?? p.data.pubDate).sort((a, 
           ))}
         </div>
       ) : (
-        <p class="max-w-2xl text-lg text-muted-foreground">Muy pronto publicaremos los primeros artículos.</p>
+        <p class="max-w-2xl text-lg text-muted-foreground">Muy pronto publicaremos los primeros artículos. Mientras tanto, mira{" "}<a href="/proyectos/" class="text-primary underline hover:text-primary/90">nuestros proyectos</a>.</p>
       )
     }
 

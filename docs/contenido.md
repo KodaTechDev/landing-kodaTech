@@ -47,8 +47,9 @@ El frontmatter se valida al compilar (`src/content.config.ts`): si falta un camp
 ## Publicar
 
 1. Crea el archivo con `draft: true` y revísalo en local (`npm run dev`) o en el preview de Vercel.
-2. Cambia a `draft: false`, haz commit y merge a `main`.
-3. Al terminar el deploy de producción, la GitHub Action de IndexNow avisa a Bing de las URLs nuevas o cambiadas.
+2. Ejecuta `npm run seo-check -- /blog/mi-articulo/` y corrige lo que marque.
+3. Cambia a `draft: false`, haz commit y merge a `main`.
+4. Al terminar el deploy de producción, la GitHub Action de IndexNow avisa a Bing de las URLs nuevas o cambiadas.
 
 Ejemplos de referencia (borradores): `src/content/blog/ejemplo-como-automatizar-pedidos-por-whatsapp.md` y `src/content/servicios/automatizacion-de-whatsapp.md`.
 

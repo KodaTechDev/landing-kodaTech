@@ -19,7 +19,7 @@ faqs:
 
 ## Qué incluye
 
-Respuestas automáticas, catálogo de productos y toma de pedidos por WhatsApp, conectados con tu inventario y tus pagos.
+La automatización de WhatsApp incluye respuestas automáticas, catálogo de productos y toma de pedidos, conectados con tu inventario y tus pagos.
 
 ## Para quién es
 

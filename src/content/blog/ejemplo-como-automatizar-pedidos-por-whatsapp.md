@@ -30,11 +30,11 @@ Cuando todo entra por chat, los pedidos se mezclan con consultas, comprobantes d
 
 ## Paso 1: un catálogo que el cliente pueda consultar solo
 
-Un catálogo digital con precios y disponibilidad reduce las preguntas repetidas y deja el pedido listo para confirmar.
+Un catálogo digital con precios y disponibilidad reduce las preguntas repetidas y deja el pedido listo para confirmar. Es lo que hace un [catálogo digital para WhatsApp](/servicios/automatizacion-de-whatsapp/catalogo-digital/).
 
 ## Paso 2: conectar el pedido con el inventario
 
-Cada pedido confirmado descuenta stock y queda registrado, sin copiar datos a mano.
+Cada pedido confirmado descuenta stock y queda registrado, sin copiar datos a mano. Esa conexión es la base de la [automatización de WhatsApp](/servicios/automatizacion-de-whatsapp/).
 
 ## Paso 3: medir y mejorar
 

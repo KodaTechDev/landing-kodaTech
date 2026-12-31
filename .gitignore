@@ -33,3 +33,6 @@ dist-ssr
 
 # Preview Koda (datos locales)
 .data
+
+# Builds temporales de npm run seo-check
+.seo-check

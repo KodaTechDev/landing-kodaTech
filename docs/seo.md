@@ -43,6 +43,23 @@ No se genera schema de reseñas ni de estrellas sobre la propia empresa.
 
 Para probar el schema en el validador de Google antes de publicar, ejecuta `npm run schema:ejemplos -- <carpeta>` y pega cada `.html` en la pestaña «Código» de https://search.google.com/test/rich-results.
 
+## Revisión antes de publicar: `npm run seo-check`
+
+Compila la web en una carpeta temporal y revisa todas las páginas, también los borradores. Para revisar solo una: `npm run seo-check -- /blog/mi-articulo/`.
+
+| Avisa de | Detalle |
+| --- | --- |
+| Título | Vacío o de más de 60 caracteres. |
+| Meta description | Vacía o de más de 155 caracteres. |
+| H1 | Ninguno o más de uno. |
+| Imágenes sin `alt` | En el texto de un artículo o servicio, un `alt` vacío también cuenta. |
+| Menos de 3 enlaces internos | En artículos, servicios, industrias, herramientas y páginas de `src/content/paginas/` no cuentan el menú, las migas, los botones de contacto ni el pie. En el resto se cuenta la página completa. |
+| Enlaces internos rotos | Incluye secciones (`#…`) que no existen, URLs sin barra final y enlaces de una página publicada a un borrador. |
+| Sin preguntas frecuentes | En artículos, servicios, industrias y la página de Venezuela. |
+| Palabra clave ausente | En el título, el H1 o la primera sección del texto. No distingue tildes ni mayúsculas, e ignora los artículos (el, la, los, un…). |
+
+El comando falla (código 1) solo si hay problemas en páginas publicadas. Las palabras clave de la home y de Proyectos están en `STATIC_KEYWORDS`, en `scripts/seo-check.ts`; las demás salen del campo `keyword`. `/preview/` no se revisa: es una aplicación aparte con `noindex`.
+
 ## Redirecciones 301
 
 El archivo central es **`vercel.json` → `redirects`**. El hosting es Vercel, y Vercel aplica estas redirecciones en su red (CDN) antes de servir la página. Si cambias una URL, añade las dos variantes, con barra final y sin ella:
