@@ -78,4 +78,8 @@ describe("redirecciones (vercel.json)", () => {
   it("la regla genérica de barra final es la última", () => {
     expect(vercel.redirects.at(-1)?.destination).toBe("/:path/");
   });
+
+  it("la API de Preview Koda se resuelve antes que la regla general de /api", () => {
+    expect(vercel.rewrites.map((r) => r.source)).toEqual(["/api/preview/(.*)", "/api/(.*)"]);
+  });
 });

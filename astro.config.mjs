@@ -3,6 +3,7 @@ import { defineConfig, fontProviders } from "astro/config";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import { existsSync, readFileSync } from "node:fs";
+import { loadEnv } from "vite";
 
 const SITE_URL = "https://www.kodatech.dev";
 const OUT_DIR = new URL("./dist/", import.meta.url);
@@ -21,6 +22,32 @@ function builtHtml(pageUrl) {
 }
 const isNoindex = (html) => /<meta name="robots" content="[^"]*noindex/i.test(html);
 const lastmodOf = (html) => html.match(/<meta property="og:updated_time" content="([^"]+)"/)?.[1];
+
+/**
+ * Preview Koda (/preview/) en desarrollo: monta su API en el mismo servidor de `npm run dev`.
+ * En Vercel la misma API corre como función (api/preview.js).
+ */
+function previewKodaApi() {
+  return {
+    name: "preview-koda-api",
+    apply: "serve",
+    enforce: "post",
+    async configureServer(server) {
+      // La API lee DATABASE_URL de .env.local (en Vercel es una variable de entorno del proyecto).
+      process.env.DATABASE_URL ||= loadEnv("development", process.cwd(), "").DATABASE_URL ?? "";
+      const { createPreviewApp } = await import("./api/_preview/app.js");
+      const app = createPreviewApp();
+      // Va la primera de la cola y se añade después de las de Astro: si no, trailingSlash: "always"
+      // respondería 404 a las rutas de la API, que no llevan barra final.
+      return () => {
+        server.middlewares.stack.unshift({
+          route: "",
+          handle: (req, res, next) => (req.url?.startsWith("/api/preview") ? app(req, res) : next()),
+        });
+      };
+    },
+  };
+}
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
@@ -70,6 +97,9 @@ export default defineConfig({
       },
     }),
   ],
+  vite: {
+    plugins: [previewKodaApi()],
+  },
   server: {
     port: 8080,
   },

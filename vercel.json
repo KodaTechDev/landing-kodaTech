@@ -11,6 +11,7 @@
     { "source": "/:path((?!api(?:/|$))[^.]*[^./])", "destination": "/:path/", "statusCode": 301 }
   ],
   "rewrites": [
+    { "source": "/api/preview/(.*)", "destination": "/api/preview?path=$1" },
     { "source": "/api/(.*)", "destination": "/api/$1" }
   ]
 }

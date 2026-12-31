@@ -25,6 +25,13 @@ const Footer = () => {
               </button>
             </>
           )}
+          {/* Acceso discreto a Preview Koda: la página de prueba vive aparte, en /preview/ */}
+          <a
+            href="/preview/"
+            className="ml-2 inline-block whitespace-nowrap text-xs text-slate-400 hover:text-slate-700 transition-colors"
+          >
+            Prueba tu negocio
+          </a>
         </p>
         <nav aria-label="Pie de página" className="flex items-center gap-6">
           <a href="/blog/" className="text-base font-medium text-slate-700 hover:text-slate-950 transition-colors">

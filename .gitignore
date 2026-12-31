@@ -30,3 +30,6 @@ dist-ssr
 
 # IndexNow (estado local del script)
 .indexnow
+
+# Preview Koda (datos locales)
+.data
