@@ -57,13 +57,14 @@ const lastmod = posts.map((p) => p.data.updatedDate ?? p.data.pubDate).sort((a, 
       <Breadcrumbs items={breadcrumbs} class="mb-8" />
       <div class="max-w-4xl flex flex-col sm:flex-row gap-8 items-start">
         <Picture formats={["avif", "webp"]} fallbackFormat="webp"
+          pictureAttributes={{ class: "shrink-0" }}
           src={data.photo}
           alt={data.photoAlt}
           width={160}
           height={160}
           loading="eager"
           fetchpriority="high"
-          class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover shrink-0 border border-slate-200/80"
+          class="w-32 h-32 sm:w-40 sm:h-40 max-w-none rounded-full object-cover border border-slate-200/80"
         />
         <div class="min-w-0">
           <span class="text-[0.8125rem] font-semibold tracking-widest uppercase text-koda-cyan">Autor</span>
