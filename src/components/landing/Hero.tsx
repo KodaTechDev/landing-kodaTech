@@ -78,7 +78,7 @@ const Hero = () => {
               size="lg"
               className="px-8 h-12 gap-2 text-[0.938rem] font-semibold bg-accent hover:bg-accent/90 text-white shadow-xl shadow-accent/25 hover:shadow-accent/35 hover:translate-y-[-1px] transition-all duration-200"
             >
-              <a href="#contact">
+              <a href="#contact" data-cta="agendar-consulta" data-cta-location="hero">
                 Agenda tu consulta gratuita <ArrowRight size={16} />
               </a>
             </Button>

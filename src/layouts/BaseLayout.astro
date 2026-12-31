@@ -6,6 +6,8 @@
 import "@/index.css";
 import { Font } from "astro:assets";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import CookieBanner from "@/components/CookieBanner.astro";
+import { SHOW_COOKIE_CONSENT } from "@/lib/analytics";
 import SEO, { type SEOProps } from "@/components/seo/SEO.astro";
 
 type Props = SEOProps;
@@ -38,6 +40,7 @@ const seo = Astro.props;
   <body>
     <slot />
     <WhatsAppButton />
+    {SHOW_COOKIE_CONSENT && <CookieBanner />}
 
     <!-- Animaciones de entrada (<Reveal>): ~400 bytes, sin React. -->
     <script is:inline>

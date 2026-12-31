@@ -44,6 +44,8 @@ const Navbar = ({ pathname = "/", logo }: { pathname?: string; logo: PictureData
                 size="sm"
                 className="h-9 sm:h-10 rounded-full px-4 sm:px-5 text-sm bg-accent hover:bg-accent/90 text-white font-semibold shadow-md shadow-accent/25"
                 data-nav-contact
+                data-cta="agendar-consulta"
+                data-cta-location="menu"
               >
                 Agendar consulta gratis
               </Button>
@@ -82,6 +84,8 @@ const Navbar = ({ pathname = "/", logo }: { pathname?: string; logo: PictureData
                     size="sm"
                     className="h-10 w-full rounded-full bg-accent hover:bg-accent/90 text-white font-semibold text-sm mt-1"
                     data-nav-contact
+                    data-cta="agendar-consulta"
+                    data-cta-location="menu-movil"
                   >
                     Agendar consulta gratis
                   </Button>

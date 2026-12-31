@@ -94,7 +94,7 @@ const Solutions = ({ contactHref = "#contact" }: { contactHref?: string }) => {
             size="lg"
             className="h-12 px-8 gap-2 font-semibold bg-accent hover:bg-accent/90 text-white shadow-lg shadow-accent/20 hover:translate-y-[-1px] transition-all duration-200"
           >
-            <a href={contactHref} data-cta="agendar-consulta">
+            <a href={contactHref} data-cta="agendar-consulta" data-cta-location="servicios">
               Quiero automatizar mi operación <ArrowRight size={16} />
             </a>
           </Button>

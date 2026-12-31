@@ -1,6 +1,7 @@
 import { BrandBannerLogo } from "@/components/landing/BrandBannerLogo";
 import { footerSurface } from "@/components/landing/brandSurfaces";
 import { BANNER } from "@/lib/landing-images";
+import { SHOW_COOKIE_CONSENT } from "@/lib/analytics";
 
 const Footer = () => {
   return (
@@ -11,6 +12,19 @@ const Footer = () => {
         </a>
         <p className="text-base text-slate-700 text-center sm:text-left max-w-md">
           &copy; {new Date().getFullYear()} KodaTech. Todos los derechos reservados.
+          {/* Permite cambiar la decisión sobre las cookies en cualquier momento. */}
+          {SHOW_COOKIE_CONSENT && (
+            <>
+              {" "}
+              <button
+                type="button"
+                data-cookie-settings
+                className="font-medium underline underline-offset-4 hover:text-slate-950 transition-colors"
+              >
+                Cookies
+              </button>
+            </>
+          )}
         </p>
         <nav aria-label="Pie de página" className="flex items-center gap-6">
           <a href="/blog/" className="text-base font-medium text-slate-700 hover:text-slate-950 transition-colors">

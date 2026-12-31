@@ -33,6 +33,9 @@ const ContactForm = () => {
 
       if (!response.ok) throw new Error("Error al enviar");
 
+      // Conversión para Analytics (src/scripts/analytics.ts). Sin datos personales.
+      window.dispatchEvent(new Event("kt:lead"));
+
       toast({
         title: "¡Solicitud recibida!",
         description: "Te contactaremos en menos de 24 horas.",
