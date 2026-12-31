@@ -25,12 +25,13 @@ const showUpdated = pubDate && updatedDate && isoDate(updatedDate) !== isoDate(p
 <header class="pt-32 md:pt-40 pb-10 md:pb-12">
   <div class="container mx-auto px-6">
     <Breadcrumbs items={breadcrumbs} class="mb-8" />
-    <div class="max-w-3xl">
+    {/* El título llega hasta el ancho de la imagen y los bloques de abajo; la entradilla, no: se lee peor. */}
+    <div class="max-w-5xl">
       {eyebrow && <span class="text-[0.8125rem] font-semibold tracking-widest uppercase text-koda-cyan">{eyebrow}</span>}
       <h1 class="mt-3 text-3xl md:text-[2.625rem] font-extrabold tracking-tight text-foreground leading-tight text-balance">
         {title}
       </h1>
-      {lead && <p class="mt-5 text-lg md:text-xl text-muted-foreground leading-relaxed">{lead}</p>}
+      {lead && <p class="mt-5 max-w-3xl text-lg md:text-xl text-muted-foreground leading-relaxed">{lead}</p>}
       {
         (pubDate || author) && (
           <p class="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
