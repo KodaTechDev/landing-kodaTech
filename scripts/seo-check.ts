@@ -51,7 +51,8 @@ function readEntries(): Map<string, Entry> {
       const source = readFileSync(join(base, file), "utf8");
       const data: Frontmatter = parseYaml(source.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "") ?? {};
       const path = `${prefix}${file.replaceAll("\\", "/").replace(/\.md$/, "")}/`;
-      entries.set(path, { path, kind, keyword: data.keyword, expectsFaq: expectsFaq(data), draft: data.draft === true });
+      // Las páginas legales no necesitan enlaces propios: cuentan los de toda la página, como en la home.
+      entries.set(path, { path, kind: data.type === "legal" ? "other" : kind, keyword: data.keyword, expectsFaq: expectsFaq(data), draft: data.draft === true });
     }
   }
   return entries;

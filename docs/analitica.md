@@ -14,7 +14,7 @@ La variable se lee en el build: después de crearla o cambiarla en Vercel hay qu
 ## Consentimiento
 
 - La decisión se guarda en el navegador (`localStorage`, clave `kt-cookies`) y se vuelve a pedir a los 12 meses.
-- El enlace "Cookies" del pie permite cambiarla. Al rechazar, se deja de medir y se borran las cookies `_ga`.
+- El enlace "Cookies" del pie lleva a `/politica-de-cookies/`, donde el botón "Cambiar mi decisión" vuelve a abrir el aviso. Al rechazar, se deja de medir y se borran las cookies `_ga`.
 - Las señales de publicidad y personalización están siempre desactivadas.
 - Quien rechaza o no responde no aparece en Analytics, así que las cifras son menores que las visitas reales.
 
@@ -32,6 +32,7 @@ En Analytics, marca los tres como **eventos clave** (Administrar → Eventos) pa
 
 ## Archivos
 
+- `src/content/paginas/politica-de-cookies.md`: texto de la política. Si se añade otra cookie o servicio externo, hay que declararlo ahí y poner la fecha en `updatedDate`.
 - `src/lib/analytics.ts`: lee y valida el ID.
 - `src/components/CookieBanner.astro`: texto y diseño del aviso.
 - `src/scripts/analytics.ts`: consentimiento, carga de Analytics y eventos.

@@ -13,6 +13,8 @@ const { class: className = "" } = Astro.props;
     "prose-h2:scroll-mt-28 prose-h3:scroll-mt-28",
     "prose-p:text-muted-foreground prose-li:text-muted-foreground prose-strong:text-foreground",
     "prose-a:text-primary prose-a:font-semibold hover:prose-a:text-accent",
+    // Sin las comillas invertidas que el plugin añade alrededor del código.
+    "prose-code:before:content-none prose-code:after:content-none",
     "prose-img:rounded-2xl prose-blockquote:border-l-accent",
     className,
   ]}

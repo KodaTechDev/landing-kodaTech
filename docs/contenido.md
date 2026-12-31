@@ -35,7 +35,7 @@ El frontmatter se valida al compilar (`src/content.config.ts`): si falta un camp
 - **Blog**: `author`, `image` y `category` son obligatorios. La categoría se usa para los artículos relacionados.
 - **Servicios e industrias**: `serviceType` (nombre para el schema Service; por defecto, `title`) y `order` (orden en los listados; menor va primero).
 - **Herramientas**: `order`.
-- **Páginas**: `type: venezuela` añade el schema ProfessionalService con las zonas que atiende KodaTech.
+- **Páginas**: `type: venezuela` añade el schema ProfessionalService con las zonas que atiende KodaTech. `type: legal` quita los bloques comerciales (política de cookies).
 - **Autores**: `name`, `role`, `photo`, `photoAlt`, `linkedin`, `sameAs`, `shortBio`, `description`. El cuerpo del Markdown es la biografía larga.
 
 ## Reglas del cuerpo

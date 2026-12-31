@@ -94,8 +94,11 @@ const paginas = defineCollection({
   schema: (ctx) =>
     z.object({
       ...common(ctx),
-      /** "venezuela" añade el schema ProfessionalService con areaServed. */
-      type: z.enum(["page", "venezuela"]).default("page"),
+      /**
+       * "venezuela" añade el schema ProfessionalService con areaServed.
+       * "legal" quita los bloques comerciales y muestra la fecha y el botón de cookies.
+       */
+      type: z.enum(["page", "venezuela", "legal"]).default("page"),
     }),
 });
 

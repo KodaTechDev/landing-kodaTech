@@ -12,17 +12,16 @@ const Footer = () => {
         </a>
         <p className="text-base text-slate-700 text-center sm:text-left max-w-md">
           &copy; {new Date().getFullYear()} KodaTech. Todos los derechos reservados.
-          {/* Permite cambiar la decisión sobre las cookies en cualquier momento. */}
+          {/* La página explica las cookies y permite cambiar la decisión en cualquier momento. */}
           {SHOW_COOKIE_CONSENT && (
             <>
               {" "}
-              <button
-                type="button"
-                data-cookie-settings
+              <a
+                href="/politica-de-cookies/"
                 className="font-medium underline underline-offset-4 hover:text-slate-950 transition-colors"
               >
                 Cookies
-              </button>
+              </a>
             </>
           )}
           {/* Acceso discreto a Preview Koda: la página de prueba vive aparte, en /preview/ */}

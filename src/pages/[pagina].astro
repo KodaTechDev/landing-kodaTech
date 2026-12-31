@@ -4,6 +4,7 @@
  *   empresa-de-desarrollo-de-software-venezuela.md → /empresa-de-desarrollo-de-software-venezuela/
  * Con `type: venezuela` se añade el schema ProfessionalService (areaServed: Venezuela, Latinoamérica y España)
  * y las secciones de servicios y proceso de la home.
+ * Con `type: legal` (política de cookies) no salen los bloques comerciales.
  */
 import PageLayout from "@/layouts/PageLayout.astro";
 import PageHeader from "@/components/content/PageHeader.astro";
@@ -13,6 +14,7 @@ import CtaBlock from "@/components/content/CtaBlock.astro";
 import RelatedPosts from "@/components/content/RelatedPosts.astro";
 import Solutions from "@/components/landing/Solutions";
 import Process from "@/components/landing/Process";
+import { SHOW_COOKIE_CONSENT } from "@/lib/analytics";
 import { getPosts, getVisible, relatedPosts, seoTitle, urls } from "@/lib/content";
 import { renderEntry } from "@/lib/render";
 import { socialImage } from "@/lib/images";
@@ -33,10 +35,11 @@ const breadcrumbs: Crumb[] = [
 const related = relatedPosts(await getPosts({ includeDrafts: data.draft }), data, { limit: 3, fill: false });
 const social = data.image ? await socialImage(data.image.src, data.image.alt) : undefined;
 const isVenezuela = data.type === "venezuela";
+const isLegal = data.type === "legal";
 ---
 
 <PageLayout
-  type={data.type}
+  type={isVenezuela ? "venezuela" : "page"}
   draft={data.draft}
   noindex={data.noindex}
   title={seoTitle(data)}
@@ -47,12 +50,32 @@ const isVenezuela = data.type === "venezuela";
   datePublished={data.pubDate}
   dateModified={data.updatedDate ?? data.pubDate}
 >
-  <PageHeader breadcrumbs={breadcrumbs} eyebrow={isVenezuela ? "Venezuela" : undefined} title={data.title} lead={data.description} />
+  <PageHeader
+    breadcrumbs={breadcrumbs}
+    eyebrow={isVenezuela ? "Venezuela" : undefined}
+    title={data.title}
+    lead={data.description}
+    pubDate={isLegal ? data.pubDate : undefined}
+    updatedDate={isLegal ? data.updatedDate : undefined}
+  />
 
-  <div class="container mx-auto px-6 pb-16 md:pb-20">
-    <Prose class="max-w-3xl">
-      <Content />
-    </Prose>
+  <div class:list={["container mx-auto px-6", isLegal ? "pb-20 md:pb-28" : "pb-16 md:pb-20"]}>
+    {
+      isLegal && SHOW_COOKIE_CONSENT && (
+        <button
+          type="button"
+          data-cookie-settings
+          class="mb-10 h-11 rounded-full border border-slate-300 bg-white px-6 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+        >
+          Cambiar mi decisión
+        </button>
+      )
+    }
+    <div class="max-w-3xl">
+      <Prose>
+        <Content />
+      </Prose>
+    </div>
   </div>
 
   {
@@ -64,13 +87,17 @@ const isVenezuela = data.type === "venezuela";
     )
   }
 
-  <div class="container mx-auto px-6 py-20 md:py-28">
-    <div class="max-w-3xl space-y-14">
-      <FaqSection faqs={data.faqs} />
-      <CtaBlock />
-    </div>
-    <div class="mt-20 max-w-5xl">
-      <RelatedPosts posts={related} title="Del blog" />
-    </div>
-  </div>
+  {
+    !isLegal && (
+      <div class="container mx-auto px-6 py-20 md:py-28">
+        <div class="max-w-3xl space-y-14">
+          <FaqSection faqs={data.faqs} />
+          <CtaBlock />
+        </div>
+        <div class="mt-20 max-w-5xl">
+          <RelatedPosts posts={related} title="Del blog" />
+        </div>
+      </div>
+    )
+  }
 </PageLayout>
